@@ -1,0 +1,48 @@
+{
+  "dependencies": {
+    "@minecraft/server": "2.12.0",
+    "@minecraft/server-ui": "2.4.0",
+    "immer": "^11.2.14",
+    "lru-cache": "^11.6.0",
+    "mitt": "^3.0.1",
+    "typesafe-i18n": "^5.27.1",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "description": "TypeScript template for Minecraft Bedrock addons: functional core, imperative shell, esbuild bundle, vitest, docs RAG.",
+  "devDependencies": {
+    "@minecraft/core-build-tasks": "^5.7.1",
+    "@types/node": "^22.20.8",
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-minecraft-linting": "^2.0.13",
+    "prettier": "^3.10.2",
+    "source-map": "^0.8.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "name": "functional-bedrock",
+  "private": true,
+  "productName": "Functional Bedrock Addon Template",
+  "scripts": {
+    "build": "just-scripts build",
+    "build:production": "just-scripts build --production",
+    "clean": "just-scripts clean",
+    "enablemcloopback": "CheckNetIsolation.exe LoopbackExempt -a -p=S-1-15-2-1958404141-86561845-1752920682-3514627264-368642714-62675701-733520436",
+    "enablemcpreviewloopback": "CheckNetIsolation.exe LoopbackExempt -a -p=S-1-15-2-424268864-5579737-879501358-346833251-474568803-887069379-4040235476",
+    "lint": "just-scripts lint",
+    "local-deploy": "just-scripts local-deploy",
+    "mcaddon": "just-scripts mcaddon",
+    "mcaddon:production": "just-scripts mcaddon --production",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "version": "0.1.0"
+}

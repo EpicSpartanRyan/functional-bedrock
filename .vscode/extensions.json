@@ -1,0 +1,14 @@
+{
+  "recommendations": [
+    "saoudrizwan.claude-dev",
+    "akash-cx.blackbox-debug",
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "blockceptionltd.blockceptionvscodeminecraftbedrockdevelopmentextension",
+    "mojang-studios.minecraft-debugger",
+    "vitest.explorer",
+    "aaron-bond.better-comments",
+    "GitHub.vscode-pull-request-github",
+    "github.vscode-github-actions"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "dependencies": [
+    {
+      "uuid": "7ee54afa-1002-4fed-818e-e4a87398f892",
+      "version": [
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "format_version": 2,
+  "header": {
+    "description": "TypeScript addon template: functional core, imperative shell.",
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ],
+    "name": "functional-bedrock (resource pack)",
+    "uuid": "a84f3eb6-1f79-48fd-a64f-60b704c03b1c",
+    "version": [
+      0,
+      1,
+      0
+    ]
+  },
+  "metadata": {
+    "authors": [
+      "EpicSpartanRyan"
+    ],
+    "license": "MIT"
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "91fe5810-64cb-4bf3-aad4-8f3f23c758be",
+      "version": [
+        0,
+        1,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "configurations": [
+    {
+      "generatedSourceRoot": "${workspaceFolder}/dist/scripts/",
+      "mode": "listen",
+      "name": "Debug with Minecraft",
+      "port": 19144,
+      "preLaunchTask": "Bedrock: Build",
+      "request": "attach",
+      "sourceMapRoot": "${workspaceFolder}/dist/debug/",
+      "type": "minecraft-js"
+    }
+  ],
+  "version": "0.2.0"
+}

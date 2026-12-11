@@ -1,0 +1,56 @@
+{
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.4.0"
+    }
+  ],
+  "format_version": 2,
+  "header": {
+    "description": "TypeScript addon template: functional core, imperative shell.",
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ],
+    "name": "functional-bedrock (behavior pack)",
+    "uuid": "7ee54afa-1002-4fed-818e-e4a87398f892",
+    "version": [
+      0,
+      1,
+      0
+    ]
+  },
+  "metadata": {
+    "authors": [
+      "EpicSpartanRyan"
+    ],
+    "license": "MIT"
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5952eff1-f16f-46b6-8b78-e0da92a226fb",
+      "version": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "entry": "scripts/main.js",
+      "language": "javascript",
+      "type": "script",
+      "uuid": "b17422fb-53ec-4a8e-86b6-d9e5d85ccd69",
+      "version": [
+        0,
+        1,
+        0
+      ]
+    }
+  ]
+}

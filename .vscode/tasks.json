@@ -1,0 +1,291 @@
+{
+  "inputs": [
+    {
+      "description": "Question for the docs RAG",
+      "id": "ragQuery",
+      "type": "promptString"
+    },
+    {
+      "description": "Source to re-ingest into the existing collection",
+      "id": "ragSource",
+      "options": [
+        "minecraft-creator",
+        "bedrock-samples",
+        "scripting-samples",
+        "minecraft-samples",
+        "minecraft-server-types"
+      ],
+      "type": "pickString"
+    }
+  ],
+  "tasks": [
+    {
+      "command": "npm install",
+      "detail": "npm install (updates package-lock.json)",
+      "label": "Bedrock: Install dependencies",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "npm run build",
+      "detail": "tsc typecheck+emit, then esbuild bundle to dist/scripts/main.js",
+      "group": {
+        "isDefault": true,
+        "kind": "build"
+      },
+      "label": "Bedrock: Build",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "npm run build:production",
+      "detail": "Production bundle: strips dev:-labelled statements",
+      "label": "Bedrock: Build (production)",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "npm run local-deploy",
+      "detail": "Watch + rebuild + copy packs into the local Minecraft install. Run where Minecraft is installed (host), or set CUSTOM_DEPLOYMENT_PATH in .env",
+      "label": "Bedrock: Local deploy (watch)",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "npm run mcaddon",
+      "detail": "Build and zip behavior + resource pack into dist/packages/",
+      "label": "Bedrock: Package .mcaddon",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "npm run mcaddon:production",
+      "detail": "Production .mcaddon: strips dev:-labelled statements",
+      "label": "Bedrock: Package .mcaddon (production)",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "npm test",
+      "detail": "vitest run (pure core tests, no Minecraft runtime)",
+      "group": {
+        "isDefault": true,
+        "kind": "test"
+      },
+      "label": "Bedrock: Test",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "npm run typecheck",
+      "detail": "tsc --noEmit",
+      "label": "Bedrock: Typecheck",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "npm run lint",
+      "detail": "eslint (minecraft-linting) + prettier check via just-scripts",
+      "label": "Bedrock: Lint",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "echo 'Verification bar passed: typecheck + test + lint + build.'",
+      "dependsOn": [
+        "Bedrock: Typecheck",
+        "Bedrock: Test",
+        "Bedrock: Lint",
+        "Bedrock: Build"
+      ],
+      "dependsOrder": "sequence",
+      "detail": "The verification bar: typecheck + test + lint + build, in sequence",
+      "label": "Bedrock: Verify",
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "set -Eeuo pipefail; npx skills install; uvx code-review-graph build; uvx --from \"semble[mcp]\" semble search \"world\" .",
+      "dependsOn": [
+        "MCP: Install Servers"
+      ],
+      "detail": "Skills from skills-lock.json, MCP config merge, code-review-graph index, Semble warm-up",
+      "label": "Skills and MCP Servers: Install",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "args": [
+        "${workspaceFolder}/.vscode/merge-mcp-settings.py",
+        "${workspaceFolder}/.vscode/cline_mcp_settings.json"
+      ],
+      "command": "python3",
+      "detail": "Merge .vscode/cline_mcp_settings.json into Cline settings (adds missing only)",
+      "label": "MCP: Install Servers",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "sed -i 's/\\r$//' ${workspaceFolder}/.rag/build-rag.sh && bash ${workspaceFolder}/.rag/build-rag.sh",
+      "detail": "Build the Bedrock docs RAG in Qdrant (first run downloads sources + embeds; takes a while)",
+      "label": "RAG: Build",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "sed -i 's/\\r$//' ${workspaceFolder}/.rag/build-rag.sh && bash ${workspaceFolder}/.rag/build-rag.sh --only ${input:ragSource}",
+      "detail": "Re-ingest a single source into the existing collection (no wipe)",
+      "label": "RAG: Re-ingest one source",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "set -Eeuo pipefail; if curl -fsS --max-time 3 http://localhost:6333/readyz >/dev/null 2>&1; then echo \"Qdrant already listening on http://localhost:6333\"; else QDRANT__STORAGE__STORAGE_PATH=\"${workspaceFolder}/.rag/docs/qdrant\" nohup \"$HOME/.functional-bedrock-rag/bin/qdrant\" > \"$HOME/.functional-bedrock-rag/logs/qdrant.log\" 2>&1 & echo $! > \"$HOME/.functional-bedrock-rag/qdrant.pid\"; for i in $(seq 1 60); do curl -fsS --max-time 3 http://localhost:6333/readyz >/dev/null 2>&1 && { echo \"Qdrant up at http://localhost:6333\"; exit 0; }; sleep 1; done; echo \"Qdrant did not become ready (see $HOME/.functional-bedrock-rag/logs/qdrant.log)\"; exit 1; fi",
+      "detail": "Start the warm Qdrant server on http://localhost:6333 if it is not already listening",
+      "label": "RAG: Start Qdrant",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "$HOME/.functional-bedrock-rag/venv/bin/python ${workspaceFolder}/.rag/query-rag.py \"${input:ragQuery}\"",
+      "detail": "Ask the docs RAG a question from the terminal",
+      "label": "RAG: Query",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "grep -qxF 'eval \"$(starship init bash)\"' ~/.bashrc || echo 'eval \"$(starship init bash)\"' >> ~/.bashrc",
+      "label": "Instalar Starship en Bashrc",
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "echo 'functional-bedrock environment ready.'",
+      "dependsOn": [
+        "Bedrock: Install dependencies",
+        "Skills and MCP Servers: Install",
+        "RAG: Build",
+        "Bedrock: Verify"
+      ],
+      "dependsOrder": "sequence",
+      "detail": "First-time setup: dependencies, skills + MCP servers, RAG build, verification bar",
+      "label": "Environment: Run all first time recommended tasks",
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    }
+  ],
+  "version": "2.0.0"
+}

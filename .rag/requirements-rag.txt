@@ -1,0 +1,5 @@
+# Python deps for the docs RAG venv ($HOME/.functional-bedrock-rag/venv),
+# installed by .rag/build-rag.sh with uv. The ONNX test embedder adds
+# onnxruntime + tokenizers + numpy at build time (RAG_EMBEDDER=onnx).
+qdrant-client
+mcp

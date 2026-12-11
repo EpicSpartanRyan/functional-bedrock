@@ -1,0 +1,113 @@
+{
+  "excluded": [
+    {
+      "name": "bedrock-samples documentation/ HTML pages",
+      "reason": "The 20 HTML reference pages are not served at the docs site (verified 404 on mojang.github.io, 2026-12-11) and the stager ingests text formats; minecraft-creator covers the same topics in Markdown."
+    },
+    {
+      "name": "bedrock-samples vanilla behavior_pack/ and resource_pack/",
+      "reason": "Thousands of vanilla JSON files; the metadata schemas plus minecraft-creator are the reference core and keep the first build reasonable. Add the two paths to the bedrock-samples entry and re-ingest that source to index them."
+    },
+    {
+      "name": "minecraft-creator PriorScriptAPI/ and Casual/",
+      "reason": "PriorScriptAPI is the legacy API surface; ScriptAPI/ is current. Casual/ is narrative content, not reference."
+    },
+    {
+      "name": "scripting-samples editor-*, howto-gallery, build-challenge, script-box",
+      "reason": "Editor-targeted samples and large galleries; the four staged folders cover the addon workflow. Add paths locally if a project needs them."
+    },
+    {
+      "name": "@minecraft/server-gametest, server-net, server-admin",
+      "reason": "Beta-only modules with no stable track; the template ships stable APIs only."
+    }
+  ],
+  "sources": [
+    {
+      "kind": "clone",
+      "license": "CC BY 4.0",
+      "name": "Minecraft Creator documentation (MicrosoftDocs)",
+      "note": "Official addon and Script API documentation in Markdown. ScriptAPI/ is the @minecraft/server and server-ui reference; Documents/scripting/ holds the guides; Reference/Content/ holds the manifest, entity, block, item and Molang references. PriorScriptAPI/ is legacy and deliberately not staged.",
+      "paths": [
+        "creator/ScriptAPI",
+        "creator/Documents",
+        "creator/Reference/Content",
+        "creator/Commands"
+      ],
+      "ref": "main",
+      "repo": "https://github.com/MicrosoftDocs/minecraft-creator.git",
+      "sha": "d0dc7ed879c74d25f76a05eeb5e50da46df65b2f",
+      "slug": "minecraft-creator",
+      "version": "main (2026-12-09)"
+    },
+    {
+      "kind": "clone",
+      "license": "Minecraft EULA (Mojang AB) — local indexing only, never redistributed",
+      "name": "Mojang bedrock-samples metadata (JSON schemas and script modules)",
+      "note": "Structured schemas for validating manifests and components; .json files are staged as .txt. The vanilla behavior/resource packs and the documentation/ HTML pages are not staged (see excluded).",
+      "paths": [
+        "metadata/json_schemas",
+        "metadata/script_modules",
+        "README.md"
+      ],
+      "ref": "main",
+      "repo": "https://github.com/Mojang/bedrock-samples.git",
+      "sha": "8f675ac1018d3c170a8cc1027421275c7867ad2b",
+      "slug": "bedrock-samples",
+      "version": "1.26.70.3 (2026-12-08)"
+    },
+    {
+      "kind": "clone",
+      "license": "MIT",
+      "name": "Microsoft minecraft-scripting-samples (ts-starter, custom components and commands)",
+      "note": "Official TypeScript workflow samples. .ts code is staged as .txt so the samples themselves are searchable, not just their READMEs.",
+      "paths": [
+        "ts-starter",
+        "custom-components",
+        "custom-commands",
+        "ts-starter-complete-cotta"
+      ],
+      "ref": "main",
+      "repo": "https://github.com/microsoft/minecraft-scripting-samples.git",
+      "sha": "73a171fc8393a1052b4ca0669dc82231f775d8b1",
+      "slug": "scripting-samples",
+      "version": "main (2026-09-08)"
+    },
+    {
+      "kind": "clone",
+      "license": "MIT",
+      "name": "Microsoft minecraft-samples (addon_starter)",
+      "note": "The staged addon tutorial (start, 1_hello_world, 2_entities, complete) with entities, loot tables, spawn rules and animations.",
+      "paths": [
+        "addon_starter"
+      ],
+      "ref": "main",
+      "repo": "https://github.com/microsoft/minecraft-samples.git",
+      "sha": "5e04b6f719c316b0611f569af0cab7d6e9a2fb26",
+      "slug": "minecraft-samples",
+      "version": "main (2026-08-24)"
+    },
+    {
+      "fetches": [
+        {
+          "file": "server-index-d-ts.txt",
+          "format": "md",
+          "url": "https://unpkg.com/@minecraft/server@2.12.0/index.d.ts"
+        },
+        {
+          "file": "server-ui-index-d-ts.txt",
+          "format": "md",
+          "url": "https://unpkg.com/@minecraft/server-ui@2.4.0/index.d.ts"
+        }
+      ],
+      "kind": "fetch_md",
+      "license": "MIT",
+      "name": "@minecraft/server and @minecraft/server-ui type definitions (npm)",
+      "note": "Exact API signatures for the pinned module versions, fetched raw from the official npm packages. Bump these URLs together with package.json and the behavior pack manifest.",
+      "ref": null,
+      "repo": null,
+      "sha": null,
+      "slug": "minecraft-server-types",
+      "version": "@minecraft/server 2.12.0, @minecraft/server-ui 2.4.0"
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+# AGENTS.md — functional-bedrock
+
+TypeScript template for Minecraft Bedrock addons. Minimal: one
+behavior pack, one resource pack, one bundled `main.js`, and nothing
+the user did not ask for.
+
+## Environment
+
+- VS Code in the devcontainer (Node 22, uv, Python 3.12, Starship).
+  The container user is `node` (non-root); dependencies install on
+  creation (`npm ci`). Everything else runs through VS Code tasks —
+  no manual commands for the user.
+- Cline (`saoudrizwan.claude-dev`) is the coding agent.
+- Cline talks to local Ollama at `http://host.docker.internal:11434`
+  inside the container, not `localhost`.
+- Plan and Act model: `mellum-cline`.
+- Local deploy and in-game debugging run where Minecraft is installed
+  (the host), or against a mounted `com.mojang` folder via
+  `CUSTOM_DEPLOYMENT_PATH` in `.env`. Build, test, lint, package and
+  the RAG run in the container.
+
+## Agent skills
+
+- Skills live in `./.agents/skills/`, installed from the committed
+  `skills-lock.json` (14 skills). `.agents/` is gitignored. Restore
+  with `npx skills install`, or the "Skills and MCP Servers: Install"
+  task.
+- The 14 skills: `functional-core-imperative-shell` (the architecture
+  skill, see below); `tdd`, `diagnosing-bugs`, `code-review`,
+  `implement`; `verification-before-completion`, `writing-plans`;
+  `investigate-first`, `safe-refactor`, `surgical-patch`,
+  `caveman-commit`, `caveman-review`; `qdrant-clients-sdk`,
+  `qdrant-deployment-options`.
+- Read a skill's `SKILL.md` before using it. The skill file is the
+  instruction.
+
+## Architecture: functional core, imperative shell
+
+- The pure core (`src/core/`) computes the next state as a pure value;
+  the shell (`src/shell/`, `src/services/`) performs effects and
+  commits atomically. The core never imports `@minecraft/*`.
+- Parse at the boundary: zod schemas validate every input (settings,
+  stored documents, form results); the core never sees raw JSON.
+- Minecraft API access, persistence (world dynamic properties),
+  caching and logging live in the shell, behind core ports
+  (`src/core/ports.ts`). `src/shell/bootstrap.ts` is the composition
+  root: constructor-style wiring, no container. tsyringe is the
+  documented option if the graph outgrows manual wiring; it is not
+  installed by default.
+- Atomicity lives in the shell: one dynamic-property write covers one
+  versioned JSON document; multi-document changes need an explicit
+  ordering or a single document.
+- Errors are values (`Result<T>`) across the core boundary — no hidden
+  exception paths from core to shell.
+- See the skill: `skills/functional-core-imperative-shell/SKILL.md`.
+
+## Bedrock rules of the road
+
+- Script modules are pinned exactly, in three places that move
+  together: `package.json` (`@minecraft/server` 2.12.0,
+  `@minecraft/server-ui` 2.4.0), the behavior pack manifest
+  dependencies, and the type-definition URLs in
+  `.rag/docs/sources.json`. `min_engine_version` in both manifests
+  states the oldest game the pins support.
+- Scripts run in the game's sandbox: no network, no filesystem, no
+  timers beyond `system.run*`. Persistence is dynamic properties;
+  keep values small and chunk large documents across keys.
+- The tick budget is shared with the game: heavy work goes through
+  `system.runJob` generators or spread across ticks, never one long
+  synchronous loop.
+- Player-facing text goes through the typed dictionaries in
+  `src/core/i18n.ts` (typesafe-i18n); pack-defined names (items,
+  entities) localize through resource-pack `.lang` files.
+- Debug-only logging is labelled `dev:` so production bundles strip
+  it (esbuild `dropLabels`).
+- Beta modules (`@minecraft/server-gametest`, `server-net`,
+  `server-admin`) stay out of the template: stable track only.
+
+## MCP servers
+
+- Five servers, in the versioned `.vscode/cline_mcp_settings.json`,
+  installed by the "MCP: Install Servers" task (it merges the repo's
+  servers into the existing file, adding only the missing ones —
+  never overwriting or removing — so no manual merge is ever needed).
+  Settings are per-devcontainer; if a `docs-rag` entry already points
+  at another project, edit that entry by hand once.
+- `blackbox`: diagnostics and debugging. The extension
+  (`akash-cx.blackbox-debug`) keeps a launcher at
+  `~/.blackbox/blackbox-mcp.js` once it has run in a window — the MCP
+  server needs that file, so open the workspace in VS Code first.
+- `semgrep`: static analysis and security scanning.
+- `code-review-graph`: the code graph — minimal context, callers,
+  impact radius, change detection.
+- `semble`: semantic code search.
+- `docs-rag`: the docs RAG — `query_docs` + `get_doc` (see "Docs
+  (RAG)" below). Read-only, stdio, `.rag/query-rag-mcp.py` under the
+  RAG venv python (`/home/node/.functional-bedrock-rag/venv/bin/python`).
+
+## Docs (RAG)
+
+- Answer Script API, manifest, custom-component, Molang and
+  official-sample questions from the docs RAG in Qdrant. Query it
+  first, before writing code with those APIs, and ground every answer
+  in the returned hits. See `.clinerules/rag.md`.
+- Web search comes second: for Bedrock API questions, check the RAG
+  first (`query_docs`, then `get_doc` with `offset` paging) — empty
+  RAG means web time. For questions outside the indexed docs, go
+  straight to the web.
+- Scope boundary: the RAG holds official Bedrock documentation and
+  samples, and that alone (minecraft-creator docs, bedrock-samples
+  schemas, scripting-samples, minecraft-samples, and the
+  `@minecraft/server` + `server-ui` type definitions). The project's
+  own code, files and identifiers live outside the collection. Query
+  the RAG with API concepts only, using the API's own names. For the
+  project's own code, read the repo files directly (or grep the repo).
+- A `query_docs` call with zero useful hits gets one reformulation,
+  toward the API concept. After that, read the repo code.
+- Build it with the reproducible script: `bash .rag/build-rag.sh`
+  (or the "RAG: Build" task, which runs in the first-time setup
+  sequence after "Skills and MCP Servers: Install").
+- `query_docs` searches hybrid: dense vectors + BM25 on the `text`
+  payload, fused with RRF — exact class/API names match. Measure it
+  with `python .rag/eval-rag-hybrid.py --mode both` (20 queries: 10
+  exact-name, 10 semantic; Recall@10/MRR dense vs hybrid).
+- Vectors are stored int8-quantized (Scalar, quantile 0.99,
+  always_ram) with rescore in the query path (oversampling 2.0,
+  hnsw_ef 128). Re-run the eval after enabling it on a live
+  collection to confirm the recall holds.
+- The script downloads a pinned Qdrant 1.20.2 binary
+  (sha256-verified), starts it as a warm server on
+  http://localhost:6333, downloads the five official sources at
+  pinned refs (see `.rag/docs/sources.json`), stages doc and code
+  files (.md/.rst/.txt, plus .ts/.js/.json staged as .txt), chunks
+  them, embeds them with Ollama (`nomic-embed-text`, 768-dim, GPU)
+  and upserts them into the `functional-bedrock-docs` collection, one
+  source at a time.
+- Qdrant storage lives at `.rag/docs/qdrant/` (gitignored, never
+  committed). The staged docs live at `.rag/docs/sources/` (build
+  output, gitignored — the build re-downloads them from the pinned
+  refs; they are the `get_doc` source). A plain run recreates the
+  collection first (fresh deterministic build, no partial state);
+  pass `--resume` to keep the existing collection and skip sources
+  already done, or `--only <slug>` to re-ingest a single source.
+- Ingest prints live progress to the terminal and the log (chunks
+  embedded / total + elapsed, at most one line every 5s) — embedding
+  a big source takes a while; that is normal, not a hang.
+- Python deps (`qdrant-client`, `mcp`) live in a uv-managed venv at
+  `$HOME/.functional-bedrock-rag/venv`. uv comes from the
+  devcontainer feature
+  (`ghcr.io/jsburckhardt/devcontainer-features/uv:1`); the script
+  requires it and does not install it — if uv is missing, rebuild the
+  devcontainer and re-run the build.
+- Qdrant stays running after the build — queries hit the warm server
+  (~0.1s). Stop it with
+  `kill $(cat $HOME/.functional-bedrock-rag/qdrant.pid)` (only if the
+  script started it; if a Qdrant was already listening on 6333 the
+  script leaves it alone).
+- Do not assume the collection exists — it is only built after
+  running the script; if a query finds nothing, say so instead of
+  guessing APIs. Query it with
+  `$HOME/.functional-bedrock-rag/venv/bin/python .rag/query-rag.py "<question>"`
+  (Ollama embeddings) or with the `query_docs` tool of the `docs-rag`
+  MCP server. The server is installed by the "MCP: Install Servers"
+  task, next to the other servers. Its `get_doc` tool returns one
+  source document (source + file from a `query_docs` hit), read from
+  `.rag/docs/sources/`, in ~12000-character pages — pass `offset` to
+  keep reading past the first page.
+- It ends with three verification searches (player form, custom block
+  component, manifest dependencies).
+
+## Diagnostics and debugging
+
+- `workspace_get_diagnostics` (blackbox) is the source for errors in
+  the code. Call it before building, running tests, or deploying, and
+  again after editing. See `.clinerules/diagnostics.md`.
+- Debug core logic errors under the debugger with Blackbox
+  (`debug_start`, breakpoints, variables, expressions). In-game
+  behavior is debugged with the Minecraft script debugger ("Debug
+  with Minecraft" launch configuration). See
+  `.clinerules/debugging.md`.
+
+## Testing
+
+- Tests run with vitest: the "Bedrock: Test" task (`npm test`).
+- Seams (public interfaces where tests observe behavior): core
+  functions and the ports they consume (`stepCounter`,
+  `parseSettings`, `loadDocument` over a fake `KeyValueStore`,
+  `translator`). Test at the seam, never at internals. New core entry
+  points become seams automatically.
+- Before a build, test, or deploy task, call
+  `workspace_get_diagnostics` first and fix what it reports.
+- Verify a change in game when it touches the shell: local-deploy on
+  the host and observe the behavior — a passing test suite alone is
+  not the verification for shell code; the running game is.
+
+## Verification
+
+- Before finishing work: the "Bedrock: Verify" task (typecheck +
+  test + lint + build) and a `semgrep_scan` of the changed files.
+  Fix what they report; hand over work with no known errors.
+- Measure before claiming: run the command and quote its output;
+  label unmeasured numbers as estimates and say how to measure them.
+
+## Tasks
+
+- Work matching a VS Code task goes through the task (Terminal → Run
+  Task), not by retyping the command. See `.clinerules/tasks.md`.
+- Find code with the code graph (`get_minimal_context_tool`,
+  `query_graph_tool`) and Semble (`search`) instead of grepping the
+  tree by hand.
+
+## Rules for rules
+
+- Keep rules general; do not hardcode over-specific cases. When a rule
+  fails, fix the rule; do not add a case-level patch.
+- Use aggressive, positive wording; avoid "no" and negatives where
+  possible.
+- Write "the user", never a name.

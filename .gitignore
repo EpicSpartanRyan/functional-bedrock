@@ -1,0 +1,15 @@
+# Dependencies and build output
+node_modules/
+dist/
+lib/
+*.mcaddon
+
+# Agent tooling (installed from skills-lock.json / local state)
+.agents/
+.claude/
+.devcontainer/devcontainer-lock.json
+
+# Docs RAG build output (re-downloaded from pinned refs by .rag/build-rag.sh)
+.rag/docs/sources/
+.rag/docs/qdrant/
+.qdrant-initialized

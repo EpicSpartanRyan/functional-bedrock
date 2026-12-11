@@ -1,0 +1,70 @@
+// For format details, see https://aka.ms/devcontainer.json.
+{
+	"name": "functional-bedrock",
+	// Imagen oficial de Node 22 (Debian 12), genérica y muy adoptada, en el
+	// mismo estilo que la python:3.12-bookworm de FastVercel. La imagen ya
+	// trae el usuario no-root `node` (uid/gid 1000) y git/curl de
+	// buildpack-deps.
+	"image": "node:22-bookworm",
+
+	// Features to add to the dev container. More info: https://containers.dev/features.
+	"features": {
+		// Herramientas comunes + sudo para el usuario `node` que ya trae la
+		// imagen. Sin zsh ni oh-my-zsh (bash + starship) y sin actualizar
+		// paquetes del SO en cada rebuild.
+		"ghcr.io/devcontainers/features/common-utils:2": {
+			"installZsh": false,
+			"installOhMyZsh": false,
+			"upgradePackages": false,
+			"username": "node",
+			"userUid": "1000",
+			"userGid": "1000"
+		},
+		"ghcr.io/devcontainers-extra/features/starship:1": {},
+		// uv: crea el venv del RAG (.rag/) y corre los MCP de dev (uvx).
+		"ghcr.io/jsburckhardt/devcontainer-features/uv:1": {},
+		// Python 3.12: los scripts del RAG y el merge de MCP son Python;
+		// el venv del RAG se crea sobre este intérprete.
+		"ghcr.io/devcontainers/features/python:1": {
+			"version": "3.12"
+		}
+	},
+
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"saoudrizwan.claude-dev",
+				"akash-cx.blackbox-debug",
+				"esbenp.prettier-vscode",
+				"dbaeumer.vscode-eslint",
+				"blockceptionltd.blockceptionvscodeminecraftbedrockdevelopmentextension",
+				"mojang-studios.minecraft-debugger",
+				"vitest.explorer",
+				"aaron-bond.better-comments",
+				"GitHub.vscode-pull-request-github",
+				"github.vscode-github-actions"
+			]
+		}
+	},
+
+	// 6333: Qdrant del RAG (dashboard en el host). 19144: el debugger de
+	// scripts de Minecraft se conecta a VS Code en este puerto.
+	"forwardPorts": [6333, 19144],
+	"portsAttributes": {
+		"6333": {
+			"label": "Qdrant (docs RAG)",
+			"onAutoForward": "notify"
+		},
+		"19144": {
+			"label": "Minecraft script debugger",
+			"onAutoForward": "notify"
+		}
+	},
+
+	// Dependencias instaladas al crear el contenedor: nadie corre comandos
+	// manuales, todo lo demás va por tasks (.vscode/tasks.json).
+	"postCreateCommand": "npm ci",
+
+	// El contenedor corre como el usuario no-root `node`. Nada de root.
+	"remoteUser": "node"
+}

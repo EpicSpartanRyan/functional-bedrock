@@ -1,0 +1,76 @@
+{
+  "mcpServers": {
+    "blackbox": {
+      "args": [
+        "/home/node/.blackbox/blackbox-mcp.js"
+      ],
+      "autoApprove": [
+        "workspace_get_diagnostics"
+      ],
+      "command": "node",
+      "disabled": false,
+      "timeout": 300
+    },
+    "code-review-graph": {
+      "args": [
+        "code-review-graph",
+        "serve",
+        "--tools",
+        "get_minimal_context_tool,query_graph_tool,get_impact_radius_tool,detect_changes_tool"
+      ],
+      "autoApprove": [
+        "get_minimal_context_tool",
+        "query_graph_tool",
+        "get_impact_radius_tool",
+        "detect_changes_tool"
+      ],
+      "command": "uvx",
+      "disabled": false,
+      "timeout": 300
+    },
+    "docs-rag": {
+      "args": [
+        "/workspaces/functional-bedrock/.rag/query-rag-mcp.py"
+      ],
+      "autoApprove": [
+        "query_docs",
+        "get_doc"
+      ],
+      "command": "/home/node/.functional-bedrock-rag/venv/bin/python",
+      "disabled": false,
+      "timeout": 300
+    },
+    "semble": {
+      "args": [
+        "--from",
+        "semble[mcp]",
+        "semble"
+      ],
+      "autoApprove": [
+        "find_related",
+        "search"
+      ],
+      "command": "uvx",
+      "disabled": false,
+      "timeout": 300
+    },
+    "semgrep": {
+      "args": [
+        "--from",
+        "semgrep",
+        "semgrep",
+        "mcp"
+      ],
+      "autoApprove": [
+        "get_abstract_syntax_tree",
+        "get_supported_languages",
+        "semgrep_rule_schema",
+        "semgrep_scan",
+        "semgrep_scan_with_custom_rule"
+      ],
+      "command": "uvx",
+      "disabled": false,
+      "timeout": 300
+    }
+  }
+}
