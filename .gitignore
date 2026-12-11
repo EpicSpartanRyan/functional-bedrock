@@ -13,3 +13,4 @@ lib/
 .rag/docs/sources/
 .rag/docs/qdrant/
 .qdrant-initialized
+__pycache__/
