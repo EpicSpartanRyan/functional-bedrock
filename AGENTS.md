@@ -7,9 +7,12 @@ the user did not ask for.
 ## Environment
 
 - VS Code in the devcontainer (Node 22, uv, Python 3.12, Starship).
-  The container user is `node` (non-root); dependencies install on
-  creation (`npm ci`). Everything else runs through VS Code tasks —
-  no manual commands for the user.
+  The container user is `node` (non-root); on creation the
+  postCreateCommand fixes bind-mount ownership (Windows hosts show
+  files as root), sets `core.fileMode false` (Windows mounts
+  everything executable) and installs dependencies (`npm ci`), so
+  the working tree starts clean. Everything else runs through
+  VS Code tasks — no manual commands for the user.
 - Cline (`saoudrizwan.claude-dev`) is the coding agent.
 - Cline talks to local Ollama at `http://host.docker.internal:11434`
   inside the container, not `localhost`.

@@ -61,9 +61,12 @@
 		}
 	},
 
-	// Dependencias instaladas al crear el contenedor: nadie corre comandos
-	// manuales, todo lo demás va por tasks (.vscode/tasks.json).
-	"postCreateCommand": "npm ci",
+	// Al crear el contenedor: en hosts Windows el bind-mount muestra los
+	// archivos como root y todo ejecutable, así que se corrige el dueño
+	// y se apaga core.fileMode antes de instalar dependencias. Nadie
+	// corre comandos manuales, todo lo demás va por tasks
+	// (.vscode/tasks.json).
+	"postCreateCommand": "sudo chown -R node:node . && git config core.fileMode false && npm ci",
 
 	// El contenedor corre como el usuario no-root `node`. Nada de root.
 	"remoteUser": "node"
