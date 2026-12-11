@@ -67,7 +67,8 @@
     },
     {
       "command": "npm run local-deploy -- --watch",
-      "detail": "Watch + rebuild + copy packs into the mounted com.mojang folder on every save (MINECRAFT_PRODUCT=Custom + CUSTOM_DEPLOYMENT_PATH in .env)",
+      "detail": "Watch + rebuild + copy packs into the mounted com.mojang folder on every save (MINECRAFT_PRODUCT=Custom + CUSTOM_DEPLOYMENT_PATH in .env). Background task: the debug launch configuration starts it and proceeds once the first deploy lands.",
+      "isBackground": true,
       "label": "Bedrock: Local deploy (watch)",
       "options": {
         "cwd": "${workspaceFolder}"
@@ -76,7 +77,19 @@
         "panel": "shared",
         "reveal": "always"
       },
-      "problemMatcher": [],
+      "problemMatcher": [
+        {
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": "^.*local-deploy.*$",
+            "endsPattern": "^.*Waiting for new changes.*$"
+          },
+          "owner": "functional-bedrock-local-deploy",
+          "pattern": {
+            "regexp": "^$"
+          }
+        }
+      ],
       "type": "shell"
     },
     {

@@ -26,7 +26,12 @@ the user did not ask for.
   `MINECRAFT_PRODUCT="Custom"` — core-build-tasks only honors the
   custom path under the `Custom` product, the named products
   resolve Windows app-data paths that do not exist in the
-  container). In-game debugging
+  container). The watch polls (`CHOKIDAR_USEPOLLING`, set in
+  `just.config.ts`): inotify events do not cross the Windows bind
+  mount reliably, so an event-based watch sits silent. F5 ("Debug
+  with Minecraft") starts the local-deploy watch as a background
+  task and proceeds after the first deploy; the watch outlives the
+  debug session. In-game debugging
   attaches to the running game on port 19144. Build, test, lint,
   package and the RAG run in the container.
 - Named volumes keep `/home/node/.functional-bedrock-rag` (RAG venv,

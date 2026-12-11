@@ -41,9 +41,15 @@ and nothing you did not ask for.
    never appear. For another install (Preview, Education, UWP),
    change the mount source in `.devcontainer/devcontainer.json`,
    then rebuild the container. The "Debug with Minecraft"
-   launch configuration attaches the VS Code debugger to the running
-   game (port 19144); on Windows, `npm run enablemcloopback` once
-   allows the game to connect to localhost.
+   launch configuration (F5) starts **Bedrock: Local deploy
+   (watch)** as a background task, waits only for the first deploy
+   to land, then attaches the VS Code debugger to the running game
+   (port 19144); the watch keeps rebuilding on every save after
+   that, including after the debug session ends. The watch polls
+   the filesystem (see `just.config.ts`): inotify events do not
+   cross the Windows bind mount reliably. On Windows,
+   `npm run enablemcloopback` once allows the game to connect to
+   localhost.
 
 Rebuilding the container is safe: the RAG home (venv, Qdrant binary,
 logs) and the Cline settings (Ollama provider, MCP servers) live in

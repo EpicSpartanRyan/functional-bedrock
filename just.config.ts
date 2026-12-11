@@ -20,6 +20,14 @@ import path from "path";
 // Project name and deployment target come from .env (PROJECT_NAME must
 // match the folder names under behavior_packs/ and resource_packs/).
 setupEnvironment(path.resolve(__dirname, ".env"));
+
+// The workspace is a Windows bind mount inside the devcontainer, and
+// inotify events do not cross that mount reliably: chokidar (under
+// watchTask) would sit silent while files change. Poll instead.
+// chokidar honors these env vars; set CHOKIDAR_USEPOLLING=false on a
+// native filesystem to go back to events.
+process.env.CHOKIDAR_USEPOLLING ??= "true";
+process.env.CHOKIDAR_INTERVAL ??= "500";
 const projectName = getOrThrowFromProcess("PROJECT_NAME");
 
 // `npm run build:production` (and `mcaddon:production`) strips statements
