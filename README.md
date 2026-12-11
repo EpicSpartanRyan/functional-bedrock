@@ -27,15 +27,20 @@ and nothing you did not ask for.
    to import).
 4. To iterate in game, run **Bedrock: Local deploy (watch)** in the
    devcontainer: it rebuilds and copies the packs into the game on
-   every save. The devcontainer bind-mounts the Microsoft Store
-   (UWP) `com.mojang` folder from Windows at `/mnt/com.mojang`, and
-   `.env` points `CUSTOM_DEPLOYMENT_PATH` there with
-   `MINECRAFT_PRODUCT="Custom"` (core-build-tasks only honors the
-   custom path under the `Custom` product; the named products
-   resolve Windows `%LOCALAPPDATA%`/`%APPDATA%` paths, which do not
-   exist in the container). For another install (GDK, Preview,
-   Education), change the mount source in
-   `.devcontainer/devcontainer.json`, then rebuild the container. The "Debug with Minecraft"
+   every save. The devcontainer bind-mounts the Windows (GDK build,
+   what the Microsoft Store ships today) `com.mojang` folder,
+   `%APPDATA%\Minecraft Bedrock\Users\Shared\games\com.mojang`, at
+   `/mnt/com.mojang`, and `.env` points `CUSTOM_DEPLOYMENT_PATH`
+   there with `MINECRAFT_PRODUCT="Custom"` (core-build-tasks only
+   honors the custom path under the `Custom` product; the named
+   products resolve Windows `%LOCALAPPDATA%`/`%APPDATA%` paths,
+   which do not exist in the container). Beware the old UWP path
+   (`%LOCALAPPDATA%\Packages\Microsoft.MinecraftUWP_8wekyb3d8bbwe\
+   LocalState\games\com.mojang`): it may still exist on disk, but
+   the GDK game does not read it — packs copied there silently
+   never appear. For another install (Preview, Education, UWP),
+   change the mount source in `.devcontainer/devcontainer.json`,
+   then rebuild the container. The "Debug with Minecraft"
    launch configuration attaches the VS Code debugger to the running
    game (port 19144); on Windows, `npm run enablemcloopback` once
    allows the game to connect to localhost.

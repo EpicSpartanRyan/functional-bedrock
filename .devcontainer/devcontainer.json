@@ -61,15 +61,20 @@
 		}
 	},
 
-	// La carpeta com.mojang del Minecraft de la Microsoft Store (UWP) en
-	// Windows, montada para que "Bedrock: Local deploy (watch)" copie los
-	// packs al juego desde el contenedor. ${localEnv:USERPROFILE} lo hace
-	// portable entre usuarios de Windows. Otra instalación (GDK, Preview,
-	// Education) = cambiar esta ruta de origen; el .env se queda en
-	// MINECRAFT_PRODUCT="Custom" + CUSTOM_DEPLOYMENT_PATH="/mnt/com.mojang"
-	// (core-build-tasks solo honra la ruta custom con el producto Custom).
+	// La carpeta com.mojang del Minecraft de Windows (build GDK, la que
+	// distribuye hoy la Microsoft Store) montada para que "Bedrock: Local
+	// deploy (watch)" copie los packs al juego desde el contenedor.
+	// ${localEnv:USERPROFILE} lo hace portable entre usuarios de Windows.
+	// OJO: la ruta UWP antigua (AppData\Local\Packages\
+	// Microsoft.MinecraftUWP_8wekyb3d8bbwe\LocalState\games\com.mojang)
+	// puede seguir existiendo en disco, pero el juego GDK no la lee:
+	// los packs caen ahí sin error y nunca aparecen. Otra instalación
+	// (Preview, Education, UWP) = cambiar esta ruta de origen; el .env
+	// se queda en MINECRAFT_PRODUCT="Custom" +
+	// CUSTOM_DEPLOYMENT_PATH="/mnt/com.mojang" (core-build-tasks solo
+	// honra la ruta custom con el producto Custom).
 	"mounts": [
-		"source=${localEnv:USERPROFILE}\\AppData\\Local\\Packages\\Microsoft.MinecraftUWP_8wekyb3d8bbwe\\LocalState\\games\\com.mojang,target=/mnt/com.mojang,type=bind,consistency=cached",
+		"source=${localEnv:USERPROFILE}\\AppData\\Roaming\\Minecraft Bedrock\\Users\\Shared\\games\\com.mojang,target=/mnt/com.mojang,type=bind,consistency=cached",
 		// Volúmenes persistentes: el home del RAG (venv, binario de
 		// Qdrant, logs) y los ajustes de Cline (proveedor Ollama y MCP)
 		// sobreviven a los rebuilds del contenedor; sin esto, cada

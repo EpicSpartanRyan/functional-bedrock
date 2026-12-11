@@ -18,11 +18,14 @@ the user did not ask for.
   inside the container, not `localhost`.
 - Plan and Act model: `mellum-cline`.
 - Local deploy runs in the devcontainer against the bind-mounted
-  `com.mojang` folder (`/mnt/com.mojang`, the Microsoft Store/UWP
-  install on the Windows host; `CUSTOM_DEPLOYMENT_PATH` in `.env`
-  points there and `MINECRAFT_PRODUCT="Custom"` — core-build-tasks
-  only honors the custom path under the `Custom` product, the named
-  products resolve Windows app-data paths that do not exist in the
+  `com.mojang` folder (`/mnt/com.mojang`, the Windows GDK install at
+  `%APPDATA%\Minecraft Bedrock\Users\Shared\games\com.mojang` on the
+  host — NOT the old UWP path under `%LOCALAPPDATA%\Packages\...`,
+  which may still exist but the GDK game does not read;
+  `CUSTOM_DEPLOYMENT_PATH` in `.env` points there and
+  `MINECRAFT_PRODUCT="Custom"` — core-build-tasks only honors the
+  custom path under the `Custom` product, the named products
+  resolve Windows app-data paths that do not exist in the
   container). In-game debugging
   attaches to the running game on port 19144. Build, test, lint,
   package and the RAG run in the container.
