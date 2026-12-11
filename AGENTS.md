@@ -17,10 +17,12 @@ the user did not ask for.
 - Cline talks to local Ollama at `http://host.docker.internal:11434`
   inside the container, not `localhost`.
 - Plan and Act model: `mellum-cline`.
-- Local deploy and in-game debugging run where Minecraft is installed
-  (the host), or against a mounted `com.mojang` folder via
-  `CUSTOM_DEPLOYMENT_PATH` in `.env`. Build, test, lint, package and
-  the RAG run in the container.
+- Local deploy runs in the devcontainer against the bind-mounted
+  `com.mojang` folder (`/mnt/com.mojang`, the Microsoft Store/UWP
+  install on the Windows host; `CUSTOM_DEPLOYMENT_PATH` in `.env`
+  points there, `MINECRAFT_PRODUCT="BedrockUWP"`). In-game debugging
+  attaches to the running game on port 19144. Build, test, lint,
+  package and the RAG run in the container.
 
 ## Agent skills
 

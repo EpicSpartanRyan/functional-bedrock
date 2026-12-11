@@ -25,15 +25,18 @@ and nothing you did not ask for.
    package with **Bedrock: Package .mcaddon** (output:
    `dist/packages/functional-bedrock.mcaddon` — open it with Minecraft
    to import).
-4. To iterate in game, run **Bedrock: Local deploy (watch)** where
-   Minecraft is installed (your host OS): it rebuilds and copies the
-   packs into the game on every save. Inside the devcontainer there is
-   no game install to copy into; either run local-deploy on the host,
-   or set `CUSTOM_DEPLOYMENT_PATH` in `.env` to a mounted `com.mojang`
-   folder. The "Debug with Minecraft" launch configuration attaches
-   the VS Code debugger to the running game (port 19144); on Windows,
-   `npm run enablemcloopback` once allows the game to connect to
-   localhost.
+4. To iterate in game, run **Bedrock: Local deploy (watch)** in the
+   devcontainer: it rebuilds and copies the packs into the game on
+   every save. The devcontainer bind-mounts the Microsoft Store
+   (UWP) `com.mojang` folder from Windows at `/mnt/com.mojang`, and
+   `.env` points `CUSTOM_DEPLOYMENT_PATH` there with
+   `MINECRAFT_PRODUCT="BedrockUWP"`. For another install (GDK,
+   Preview, Education), change the mount source in
+   `.devcontainer/devcontainer.json` and `MINECRAFT_PRODUCT` in
+   `.env`, then rebuild the container. The "Debug with Minecraft"
+   launch configuration attaches the VS Code debugger to the running
+   game (port 19144); on Windows, `npm run enablemcloopback` once
+   allows the game to connect to localhost.
 
 ## Structure
 

@@ -61,6 +61,15 @@
 		}
 	},
 
+	// La carpeta com.mojang del Minecraft de la Microsoft Store (UWP) en
+	// Windows, montada para que "Bedrock: Local deploy (watch)" copie los
+	// packs al juego desde el contenedor. ${localEnv:USERPROFILE} lo hace
+	// portable entre usuarios de Windows. Otra instalación (GDK, Preview,
+	// Education) = cambiar esta ruta y MINECRAFT_PRODUCT en .env.
+	"mounts": [
+		"source=${localEnv:USERPROFILE}\\AppData\\Local\\Packages\\Microsoft.MinecraftUWP_8wekyb3d8bbwe\\LocalState\\games\\com.mojang,target=/mnt/com.mojang,type=bind,consistency=cached"
+	],
+
 	// Al crear el contenedor: en hosts Windows el bind-mount muestra los
 	// archivos como root y todo ejecutable, así que se corrige el dueño
 	// y se apaga core.fileMode antes de instalar dependencias. Nadie
