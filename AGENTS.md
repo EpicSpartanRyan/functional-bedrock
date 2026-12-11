@@ -20,7 +20,10 @@ the user did not ask for.
 - Local deploy runs in the devcontainer against the bind-mounted
   `com.mojang` folder (`/mnt/com.mojang`, the Microsoft Store/UWP
   install on the Windows host; `CUSTOM_DEPLOYMENT_PATH` in `.env`
-  points there, `MINECRAFT_PRODUCT="BedrockUWP"`). In-game debugging
+  points there and `MINECRAFT_PRODUCT="Custom"` — core-build-tasks
+  only honors the custom path under the `Custom` product, the named
+  products resolve Windows app-data paths that do not exist in the
+  container). In-game debugging
   attaches to the running game on port 19144. Build, test, lint,
   package and the RAG run in the container.
 - Named volumes keep `/home/node/.functional-bedrock-rag` (RAG venv,

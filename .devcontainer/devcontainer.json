@@ -65,7 +65,9 @@
 	// Windows, montada para que "Bedrock: Local deploy (watch)" copie los
 	// packs al juego desde el contenedor. ${localEnv:USERPROFILE} lo hace
 	// portable entre usuarios de Windows. Otra instalación (GDK, Preview,
-	// Education) = cambiar esta ruta y MINECRAFT_PRODUCT en .env.
+	// Education) = cambiar esta ruta de origen; el .env se queda en
+	// MINECRAFT_PRODUCT="Custom" + CUSTOM_DEPLOYMENT_PATH="/mnt/com.mojang"
+	// (core-build-tasks solo honra la ruta custom con el producto Custom).
 	"mounts": [
 		"source=${localEnv:USERPROFILE}\\AppData\\Local\\Packages\\Microsoft.MinecraftUWP_8wekyb3d8bbwe\\LocalState\\games\\com.mojang,target=/mnt/com.mojang,type=bind,consistency=cached",
 		// Volúmenes persistentes: el home del RAG (venv, binario de

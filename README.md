@@ -30,10 +30,12 @@ and nothing you did not ask for.
    every save. The devcontainer bind-mounts the Microsoft Store
    (UWP) `com.mojang` folder from Windows at `/mnt/com.mojang`, and
    `.env` points `CUSTOM_DEPLOYMENT_PATH` there with
-   `MINECRAFT_PRODUCT="BedrockUWP"`. For another install (GDK,
-   Preview, Education), change the mount source in
-   `.devcontainer/devcontainer.json` and `MINECRAFT_PRODUCT` in
-   `.env`, then rebuild the container. The "Debug with Minecraft"
+   `MINECRAFT_PRODUCT="Custom"` (core-build-tasks only honors the
+   custom path under the `Custom` product; the named products
+   resolve Windows `%LOCALAPPDATA%`/`%APPDATA%` paths, which do not
+   exist in the container). For another install (GDK, Preview,
+   Education), change the mount source in
+   `.devcontainer/devcontainer.json`, then rebuild the container. The "Debug with Minecraft"
    launch configuration attaches the VS Code debugger to the running
    game (port 19144); on Windows, `npm run enablemcloopback` once
    allows the game to connect to localhost.

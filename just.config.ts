@@ -67,8 +67,9 @@ task("copyArtifacts", copyTask(copyTaskOptions));
 task("package", series("clean-collateral", "copyArtifacts"));
 
 // Local deploy: watch sources and packs, rebuild + repackage on change.
-// Run it where Minecraft is installed (the host), or point
-// CUSTOM_DEPLOYMENT_PATH in .env at a mounted com.mojang folder.
+// In the devcontainer it copies into the bind-mounted com.mojang folder:
+// MINECRAFT_PRODUCT="Custom" + CUSTOM_DEPLOYMENT_PATH="/mnt/com.mojang"
+// in .env (core-build-tasks only honors the custom path under Custom).
 task(
   "local-deploy",
   watchTask(
