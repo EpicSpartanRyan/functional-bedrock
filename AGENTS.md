@@ -84,8 +84,12 @@ the user did not ask for.
   `system.runJob` generators or spread across ticks, never one long
   synchronous loop.
 - Player-facing text goes through the typed dictionaries in
-  `src/core/i18n.ts` (typesafe-i18n); pack-defined names (items,
+  `src/core/i18n.ts` (hand-rolled: the script engine has no `Intl`,
+  so i18n libraries break at runtime); pack-defined names (items,
   entities) localize through resource-pack `.lang` files.
+- Nothing reads world state at module load: dynamic properties and
+  friends throw during early execution. `bootstrap()` defers all
+  wiring to `world.afterEvents.worldLoad`.
 - Debug-only logging is labelled `dev:` so production bundles strip
   it (esbuild `dropLabels`).
 - Beta modules (`@minecraft/server-gametest`, `server-net`,

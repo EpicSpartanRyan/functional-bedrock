@@ -28,6 +28,7 @@
   "editor.formatOnSave": true,
   "editor.tabSize": 2,
   "eslint.experimental.useFlatConfig": true,
+  "files.eol": "\n",
   "files.exclude": {
     "**/.DS_Store": true,
     "**/.git": true

@@ -1,16 +1,15 @@
-import { i18nObject } from "typesafe-i18n";
-
 /**
- * Typed message dictionaries rendered with typesafe-i18n. Every locale
- * must provide every key — the type of `translations` makes a missing
- * translation a compile error. Placeholders use {name} syntax and
- * plural forms are supported ("{count} tick{{s}}").
+ * Typed message dictionaries. Every locale must provide every key —
+ * the type of `translations` makes a missing translation a compile
+ * error, and placeholder names are extracted from the English string
+ * at the type level, so `t.welcomeBody({ player, count })` is checked
+ * too. Placeholders use {name} syntax.
  *
- * The runtime works without codegen; when translations outgrow one
- * file, the typesafe-i18n CLI generates per-message parameter types
- * from the same dictionary shape. Resource-pack .lang files remain
- * the way to localize pack-defined names (items, entities) for the
- * client.
+ * Hand-rolled on purpose: the Bedrock script engine has no `Intl`,
+ * which i18n libraries (typesafe-i18n included) assume at runtime.
+ * This stays dependency-free and pure. Resource-pack .lang files
+ * remain the way to localize pack-defined names (items, entities)
+ * for the client.
  */
 export const translations = {
   en: {
@@ -40,13 +39,32 @@ export function isLocale(value: string): value is Locale {
   return value in translations;
 }
 
+type PlaceholderNames<S extends string> = S extends `${string}{${infer Name}}${infer Rest}`
+  ? Name | PlaceholderNames<Rest>
+  : never;
+
+type MessageFn<S extends string> = [PlaceholderNames<S>] extends [never]
+  ? () => string
+  : (params: Record<PlaceholderNames<S>, string | number>) => string;
+
+export type Translator = {
+  [K in MessageKey]: MessageFn<(typeof translations)["en"][K]>;
+};
+
 /**
  * Build the translator for a locale:
  *   const t = translator("es");
  *   t.welcomeBody({ player: "Alex", count: 7 })
  */
-export function translator(locale: Locale) {
-  return i18nObject(locale, translations[locale]);
+export function translator(locale: Locale): Translator {
+  const dict = translations[locale];
+  const result = {} as Record<MessageKey, (params?: Record<string, string | number>) => string>;
+  for (const key of Object.keys(dict) as MessageKey[]) {
+    const template: string = dict[key];
+    result[key] = (params) =>
+      params
+        ? template.replace(/\{(\w+)\}/g, (_match, name: string) => String(params[name] ?? `{${name}}`))
+        : template;
+  }
+  return result as Translator;
 }
-
-export type Translator = ReturnType<typeof translator>;

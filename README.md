@@ -61,7 +61,7 @@ src/core/              pure logic — no @minecraft imports, unit-tested
   counter.ts           example pure state machine (immer)
   settings.ts          zod-validated, versioned settings + YAML parsing
   store.ts             versioned JSON document repository over a port
-  i18n.ts              typed dictionaries (typesafe-i18n), en + es
+  i18n.ts              typed dictionaries (hand-rolled, no Intl), en + es
   text.ts              {placeholder} template rendering
 src/services/          effectful building blocks behind the ports
   world-store.ts       persistence over world dynamic properties
@@ -103,7 +103,7 @@ resource_packs/functional-bedrock/manifest.json
 | Tests | vitest 5 (pure core, Node environment) |
 | Validation | zod 4 at every boundary |
 | State | immer 11 (immutable core transitions) |
-| Cache / events / config / i18n | lru-cache 11, mitt 3, yaml 2, typesafe-i18n 5 |
+| Cache / events / config / i18n | lru-cache 11, mitt 3, yaml 2, hand-rolled typed dictionaries (the script engine has no `Intl`) |
 | Lint / format | eslint 9 + eslint-plugin-minecraft-linting, prettier 3 |
 | Docs RAG | Qdrant 1.20.2 (int8 + BM25 hybrid), Ollama `nomic-embed-text` |
 | CI | GitHub Actions: typecheck + test + lint + build on PR and push to main |

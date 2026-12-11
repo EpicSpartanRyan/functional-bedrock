@@ -28,6 +28,15 @@ function loadSettings(): Settings {
 }
 
 export function bootstrap(): void {
+  // World state (dynamic properties included) is not readable during
+  // early execution, i.e. at module load; worldLoad is the first safe
+  // point, and it fires again after /reload.
+  world.afterEvents.worldLoad.subscribe(() => {
+    start();
+  });
+}
+
+function start(): void {
   const settings = loadSettings();
   const t = translator(settings.locale);
   let counter: CounterState = initialCounterState;
