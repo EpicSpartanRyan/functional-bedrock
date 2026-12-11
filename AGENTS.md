@@ -23,6 +23,10 @@ the user did not ask for.
   points there, `MINECRAFT_PRODUCT="BedrockUWP"`). In-game debugging
   attaches to the running game on port 19144. Build, test, lint,
   package and the RAG run in the container.
+- Named volumes keep `/home/node/.functional-bedrock-rag` (RAG venv,
+  Qdrant binary, logs) and `/home/node/.cline` (Cline provider and
+  MCP settings) across container rebuilds; postCreate chowns them to
+  `node` because fresh volumes mount root-owned.
 
 ## Agent skills
 

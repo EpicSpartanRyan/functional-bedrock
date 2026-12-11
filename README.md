@@ -38,6 +38,13 @@ and nothing you did not ask for.
    game (port 19144); on Windows, `npm run enablemcloopback` once
    allows the game to connect to localhost.
 
+Rebuilding the container is safe: the RAG home (venv, Qdrant binary,
+logs) and the Cline settings (Ollama provider, MCP servers) live in
+named Docker volumes (`functional-bedrock-rag-home`,
+`functional-bedrock-cline`) that survive rebuilds, and the RAG data
+and staged docs live in the workspace. Only the first rebuild after
+cloning starts with empty volumes.
+
 ## Structure
 
 ```

@@ -67,7 +67,13 @@
 	// portable entre usuarios de Windows. Otra instalación (GDK, Preview,
 	// Education) = cambiar esta ruta y MINECRAFT_PRODUCT en .env.
 	"mounts": [
-		"source=${localEnv:USERPROFILE}\\AppData\\Local\\Packages\\Microsoft.MinecraftUWP_8wekyb3d8bbwe\\LocalState\\games\\com.mojang,target=/mnt/com.mojang,type=bind,consistency=cached"
+		"source=${localEnv:USERPROFILE}\\AppData\\Local\\Packages\\Microsoft.MinecraftUWP_8wekyb3d8bbwe\\LocalState\\games\\com.mojang,target=/mnt/com.mojang,type=bind,consistency=cached",
+		// Volúmenes persistentes: el home del RAG (venv, binario de
+		// Qdrant, logs) y los ajustes de Cline (proveedor Ollama y MCP)
+		// sobreviven a los rebuilds del contenedor; sin esto, cada
+		// rebuild obliga a reinstalar el venv y re-meter los ajustes.
+		"source=functional-bedrock-rag-home,target=/home/node/.functional-bedrock-rag,type=volume",
+		"source=functional-bedrock-cline,target=/home/node/.cline,type=volume"
 	],
 
 	// Al crear el contenedor: en hosts Windows el bind-mount muestra los
@@ -75,7 +81,7 @@
 	// y se apaga core.fileMode antes de instalar dependencias. Nadie
 	// corre comandos manuales, todo lo demás va por tasks
 	// (.vscode/tasks.json).
-	"postCreateCommand": "sudo chown -R node:node . && git config core.fileMode false && npm ci",
+	"postCreateCommand": "sudo chown -R node:node . /home/node/.functional-bedrock-rag /home/node/.cline && git config core.fileMode false && npm ci",
 
 	// El contenedor corre como el usuario no-root `node`. Nada de root.
 	"remoteUser": "node"
