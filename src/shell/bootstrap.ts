@@ -62,21 +62,26 @@ function start(): void {
     if (!settings.showWelcomeForm) {
       return;
     }
-    const form = new ActionFormData()
-      .title(t.welcomeTitle())
-      .body(welcome)
-      .button(t.welcomeButton())
-      .button(t.resetButton());
-    form
-      .show(player)
-      .then((response) => {
-        if (!response.canceled && response.selection === 1) {
-          domainEvents.emit("counter-reset", { byPlayerName: player.name });
-        }
-      })
-      .catch((error: unknown) => {
-        logger.error(`welcome form failed for ${player.name}: ${String(error)}`);
-      });
+    // A form shown in the same tick as initialSpawn lands behind the
+    // loading screen and is canceled silently; give the client a
+    // second to finish joining.
+    system.runTimeout(() => {
+      const form = new ActionFormData()
+        .title(t.welcomeTitle())
+        .body(t.welcomeBody({ player: player.name, count: counter.count }))
+        .button(t.welcomeButton())
+        .button(t.resetButton());
+      form
+        .show(player)
+        .then((response) => {
+          if (!response.canceled && response.selection === 1) {
+            domainEvents.emit("counter-reset", { byPlayerName: player.name });
+          }
+        })
+        .catch((error: unknown) => {
+          logger.error(`welcome form failed for ${player.name}: ${String(error)}`);
+        });
+    }, 20);
   });
 
   system.runInterval(() => {
