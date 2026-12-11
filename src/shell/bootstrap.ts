@@ -1,5 +1,5 @@
-import { system, world } from "@minecraft/server";
-import { ActionFormData } from "@minecraft/server-ui";
+import { system, world, type Player } from "@minecraft/server";
+import { ActionFormData, FormCancelationReason } from "@minecraft/server-ui";
 import { initialCounterState, stepCounter, type CounterState } from "../core/counter";
 import { translator } from "../core/i18n";
 import { defaultSettings, parseSettings, type Settings } from "../core/settings";
@@ -62,9 +62,13 @@ function start(): void {
     if (!settings.showWelcomeForm) {
       return;
     }
-    // A form shown in the same tick as initialSpawn lands behind the
-    // loading screen and is canceled silently; give the client a
-    // second to finish joining.
+    showWelcomeForm(player, 10);
+  });
+
+  // A form shown while the client is still joining (loading screen,
+  // chat open, another UI up) is canceled with UserBusy instead of
+  // displayed. Retry once a second until the client is free.
+  function showWelcomeForm(player: Player, attemptsLeft: number): void {
     system.runTimeout(() => {
       const form = new ActionFormData()
         .title(t.welcomeTitle())
@@ -74,7 +78,16 @@ function start(): void {
       form
         .show(player)
         .then((response) => {
-          if (!response.canceled && response.selection === 1) {
+          if (response.canceled) {
+            dev: logger.info(
+              `welcome form canceled for ${player.name}: ${response.cancelationReason ?? "unknown"} (${attemptsLeft} retries left)`
+            );
+            if (response.cancelationReason === FormCancelationReason.UserBusy && attemptsLeft > 0) {
+              showWelcomeForm(player, attemptsLeft - 1);
+            }
+            return;
+          }
+          if (response.selection === 1) {
             domainEvents.emit("counter-reset", { byPlayerName: player.name });
           }
         })
@@ -82,7 +95,7 @@ function start(): void {
           logger.error(`welcome form failed for ${player.name}: ${String(error)}`);
         });
     }, 20);
-  });
+  }
 
   system.runInterval(() => {
     counter = stepCounter(counter, { type: "tick" });
