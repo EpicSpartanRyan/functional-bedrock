@@ -66,8 +66,8 @@
       "type": "shell"
     },
     {
-      "command": "npm run local-deploy",
-      "detail": "Watch + rebuild + copy packs into the local Minecraft install. Run where Minecraft is installed (host), or set CUSTOM_DEPLOYMENT_PATH in .env",
+      "command": "npm run local-deploy -- --watch",
+      "detail": "Watch + rebuild + copy packs into the mounted com.mojang folder on every save (MINECRAFT_PRODUCT=Custom + CUSTOM_DEPLOYMENT_PATH in .env)",
       "label": "Bedrock: Local deploy (watch)",
       "options": {
         "cwd": "${workspaceFolder}"
