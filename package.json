@@ -20,7 +20,7 @@
   "description": "TypeScript template for Minecraft Bedrock addons: functional core, imperative shell, esbuild bundle, vitest, docs RAG.",
   "devDependencies": {
     "@minecraft/core-build-tasks": "^5.7.1",
-    "@types/node": "^22.20.8",
+    "@types/node": "^26.6.11",
     "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.75.0",
     "eslint": "^9.39.5",
