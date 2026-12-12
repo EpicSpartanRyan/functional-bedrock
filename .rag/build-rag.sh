@@ -430,7 +430,8 @@ clone_at() {
 }
 
 # --- stage doc and code files only, never whole repo checkouts:
-# .md/.rst/.txt as-is (.rst copied as .txt), plus .ts/.js/.json staged
+# .md/.rst/.txt as-is (.rst copied as .txt, .mdx copied as .md), plus
+# .ts/.js/.json staged
 # as .txt (main.ts -> main.ts.txt, manifest.json -> manifest.json.txt)
 # so the official samples and schemas are searchable, not just their
 # READMEs. stage_paths <repo-dir> <stage-dir> <path...>: each listed
@@ -443,11 +444,12 @@ stage_paths() {
   local p
   for p in "$@"; do
     if [ -d "$src/$p" ]; then
-      ( cd "$src/$p" && find . -type f \( -name '*.md' -o -name '*.rst' -o -name '*.txt' \
+      ( cd "$src/$p" && find . -type f \( -name '*.md' -o -name '*.mdx' -o -name '*.rst' -o -name '*.txt' \
           -o -name '*.ts' -o -name '*.js' -o -name '*.json' \) | sort ) | \
       while IFS= read -r rel; do
         rel=${rel#./}
         case "$rel" in
+          *.mdx)            dest="${rel%.mdx}.md" ;;
           *.rst)            dest="${rel%.rst}.txt" ;;
           *.ts|*.js|*.json) dest="$rel.txt" ;;
           *)                dest="$rel" ;;
@@ -458,6 +460,7 @@ stage_paths() {
     elif [ -f "$src/$p" ]; then
       case "$p" in
         *.md|*.txt)       mkdir -p "$stage/$(dirname "$p")"; cp "$src/$p" "$stage/$p" ;;
+        *.mdx)            mkdir -p "$stage/$(dirname "$p")"; cp "$src/$p" "$stage/${p%.mdx}.md" ;;
         *.rst)            mkdir -p "$stage/$(dirname "$p")"; cp "$src/$p" "$stage/${p%.rst}.txt" ;;
         *.ts|*.js|*.json) mkdir -p "$stage/$(dirname "$p")"; cp "$src/$p" "$stage/$p.txt" ;;
         *)                log "WARN: staged path $p is not a doc/code file (skipping)" ;;

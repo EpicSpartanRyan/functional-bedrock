@@ -35,7 +35,7 @@ Markdown), the vanilla packs (thousands of JSON files — add the paths
 locally to index them), PriorScriptAPI (legacy), the Editor samples,
 and the beta script modules.
 
-Staging rules: `.md`/`.rst`/`.txt` as-is, plus `.ts`/`.js`/`.json`
+Staging rules: `.md`/`.rst`/`.txt` as-is (`.mdx` staged as `.md`), plus `.ts`/`.js`/`.json`
 staged as `.txt` (`main.ts` → `main.ts.txt`) so samples and schemas
 are searchable, not just their READMEs. Staged files and Qdrant
 storage are gitignored build output under `docs/sources/` and

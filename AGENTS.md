@@ -189,7 +189,7 @@ Node APIs, no `Intl`, no host timers). Roles:
   (sha256-verified), starts it as a warm server on
   http://localhost:6333, downloads the 19 sources at pinned refs
   (see `.rag/docs/sources.json`), stages doc and code
-  files (.md/.rst/.txt, plus .ts/.js/.json staged as .txt), chunks
+  files (.md/.mdx/.rst/.txt, plus .ts/.js/.json staged as .txt), chunks
   them, embeds them with Ollama (`nomic-embed-text`, 768-dim, GPU)
   and upserts them into the `functional-bedrock-docs` collection, one
   source at a time.
