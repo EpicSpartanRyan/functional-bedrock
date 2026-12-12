@@ -62,9 +62,7 @@ export function translator(locale: Locale): Translator {
   for (const key of Object.keys(dict) as MessageKey[]) {
     const template: string = dict[key];
     result[key] = (params) =>
-      params
-        ? template.replace(/\{(\w+)\}/g, (_match, name: string) => String(params[name] ?? `{${name}}`))
-        : template;
+      params ? template.replace(/\{(\w+)\}/g, (_match, name: string) => String(params[name] ?? `{${name}}`)) : template;
   }
   return result as Translator;
 }
