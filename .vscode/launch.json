@@ -5,7 +5,7 @@
       "mode": "listen",
       "name": "Debug with Minecraft",
       "port": 19144,
-      "preLaunchTask": "Bedrock: Local deploy (watch)",
+      "preLaunchTask": "Bedrock: Verify + Local deploy (watch)",
       "request": "attach",
       "sourceMapRoot": "${workspaceFolder}/dist/debug/",
       "type": "minecraft-js"

@@ -41,9 +41,11 @@ and nothing you did not ask for.
    never appear. For another install (Preview, Education, UWP),
    change the mount source in `.devcontainer/devcontainer.json`,
    then rebuild the container. The "Debug with Minecraft"
-   launch configuration (F5) starts **Bedrock: Local deploy
-   (watch)** as a background task, waits only for the first deploy
-   to land, then attaches the VS Code debugger to the running game
+   launch configuration (F5) runs the full **Bedrock: Verify** bar
+   first (typecheck + test + lint + build; a failure stops the
+   launch), then starts **Bedrock: Local deploy (watch)** as a
+   background task, waits only for the first deploy to land, then
+   attaches the VS Code debugger to the running game
    (port 19144); the watch keeps rebuilding on every save after
    that, including after the debug session ends. The watch polls
    the filesystem (see `just.config.ts`): inotify events do not

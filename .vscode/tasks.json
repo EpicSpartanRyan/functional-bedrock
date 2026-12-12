@@ -199,6 +199,22 @@
       "type": "shell"
     },
     {
+      "command": "echo 'Verify passed; local deploy watch is running.'",
+      "dependsOn": [
+        "Bedrock: Verify",
+        "Bedrock: Local deploy (watch)"
+      ],
+      "dependsOrder": "sequence",
+      "detail": "F5 gate: full Verify first, then the local deploy watch; a Verify failure stops the launch",
+      "label": "Bedrock: Verify + Local deploy (watch)",
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
       "command": "set -Eeuo pipefail; npx skills install; uvx code-review-graph build; uvx --from \"semble[mcp]\" semble search \"world\" .",
       "dependsOn": [
         "MCP: Install Servers"
