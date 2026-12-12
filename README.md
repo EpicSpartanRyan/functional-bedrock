@@ -77,6 +77,7 @@ src/services/          effectful building blocks behind the ports
 src/shell/
   bootstrap.ts         composition root: wires Minecraft events to the core
 tests/                 vitest suite for the pure core (runs in Node)
+  libs/                smoke tests for every runtime library
 behavior_packs/functional-bedrock/manifest.json
 resource_packs/functional-bedrock/manifest.json
 .rag/                  docs RAG (Qdrant + Ollama embeddings, hybrid search)

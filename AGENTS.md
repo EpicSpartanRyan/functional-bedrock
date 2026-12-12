@@ -236,6 +236,9 @@ Node APIs, no `Intl`, no host timers). Roles:
 ## Testing
 
 - Tests run with vitest: the "Bedrock: Test" task (`npm test`).
+  `tests/libs/` holds a smoke test per runtime library, so a bad
+  upgrade or a sandbox-incompatible API fails in Node, not in game.
+  Adding a runtime library means adding its `tests/libs/` file.
 - Seams (public interfaces where tests observe behavior): core
   functions and the ports they consume (`stepCounter`,
   `parseSettings`, `loadDocument` over a fake `KeyValueStore`,
