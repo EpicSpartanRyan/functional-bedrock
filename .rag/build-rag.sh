@@ -649,6 +649,9 @@ main() {
   fi
 
   mkdir -p "$STAGE_DIR" "$QDRANT_DATA"
+  # The summary reports this run's failures only; a stale failed.log
+  # from an earlier run would list slugs that have since succeeded.
+  rm -f "$STATE_DIR/failed.log"
 
   if [ -n "$ONLY" ]; then
     run_source "$ONLY" run_source_for_slug "$ONLY" || true
