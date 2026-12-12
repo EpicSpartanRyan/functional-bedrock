@@ -108,6 +108,309 @@
       "sha": null,
       "slug": "minecraft-server-types",
       "version": "@minecraft/server 2.12.0, @minecraft/server-ui 2.4.0"
+    },
+    {
+      "kind": "clone",
+      "license": "No license file in the website repo — local indexing only, never redistributed",
+      "name": "Effect documentation (effect.website, v4 docs)",
+      "note": "Full v4 documentation from the official website repo, matching effect 4.2.1 in package.json. The v3 docs in the same repo are deliberately not staged.",
+      "paths": [
+        "apps/web/src/content/docs/v4"
+      ],
+      "ref": "main",
+      "repo": "https://github.com/Effect-TS/website.git",
+      "sha": "9e7f39017a9461a425a14547adc206e122da93c3",
+      "slug": "effect-docs",
+      "version": "effect 4.2.1, docs v4 (2026-12-11)"
+    },
+    {
+      "fetches": [
+        {
+          "file": "xstate-docs.md",
+          "format": "md",
+          "url": "https://stately.ai/llms-full.txt"
+        }
+      ],
+      "kind": "fetch_md",
+      "license": "MIT",
+      "name": "XState documentation (stately.ai llms-full)",
+      "note": "Full XState v5 documentation as one Markdown file from stately.ai. Includes some Stately editor pages; the API pages dominate. Unpinned upstream: re-ingest after bumping xstate.",
+      "ref": null,
+      "repo": null,
+      "sha": null,
+      "slug": "xstate-docs",
+      "version": "xstate 5.33.5"
+    },
+    {
+      "fetches": [
+        {
+          "file": "zod-docs.md",
+          "format": "md",
+          "url": "https://zod.dev/llms-full.txt"
+        }
+      ],
+      "kind": "fetch_md",
+      "license": "MIT",
+      "name": "Zod documentation (zod.dev llms-full)",
+      "note": "Full Zod 4 documentation as one Markdown file from zod.dev. Unpinned upstream: re-ingest after bumping zod.",
+      "ref": null,
+      "repo": null,
+      "sha": null,
+      "slug": "zod-docs",
+      "version": "zod 4.6.7"
+    },
+    {
+      "fetches": [
+        {
+          "file": "eta-docs.md",
+          "format": "md",
+          "url": "https://eta.js.org/llms.txt"
+        },
+        {
+          "file": "index-d-ts.txt",
+          "format": "md",
+          "url": "https://unpkg.com/eta@4.6.1/dist/index.d.mts"
+        }
+      ],
+      "kind": "fetch_md",
+      "license": "MIT",
+      "name": "Eta documentation (eta.js.org llms)",
+      "note": "Full Eta documentation as one Markdown file from eta.js.org, plus the pinned type definitions.",
+      "ref": null,
+      "repo": null,
+      "sha": null,
+      "slug": "eta-docs",
+      "version": "eta 4.6.1"
+    },
+    {
+      "fetches": [
+        {
+          "file": "readme.md",
+          "format": "md",
+          "url": "https://unpkg.com/colord@2.14.1/README.md"
+        },
+        {
+          "file": "index-d-ts.txt",
+          "format": "md",
+          "url": "https://unpkg.com/colord@2.14.1/index.d.ts"
+        }
+      ],
+      "kind": "fetch_md",
+      "license": "MIT",
+      "name": "colord documentation (README and types, npm)",
+      "note": "Pinned to the version in package.json; bump the URLs together with the dependency. README plus the public type definitions are the whole API surface for a library this size.",
+      "ref": null,
+      "repo": null,
+      "sha": null,
+      "slug": "colord-docs",
+      "version": "colord 2.14.1"
+    },
+    {
+      "fetches": [
+        {
+          "file": "readme.md",
+          "format": "md",
+          "url": "https://unpkg.com/croner@11.1.0/README.md"
+        },
+        {
+          "file": "index-d-ts.txt",
+          "format": "md",
+          "url": "https://unpkg.com/croner@11.1.0/dist/croner.d.ts"
+        }
+      ],
+      "kind": "fetch_md",
+      "license": "MIT",
+      "name": "croner documentation (README and types, npm)",
+      "note": "Pinned to the version in package.json; bump the URLs together with the dependency. README plus the public type definitions are the whole API surface for a library this size.",
+      "ref": null,
+      "repo": null,
+      "sha": null,
+      "slug": "croner-docs",
+      "version": "croner 11.1.0"
+    },
+    {
+      "fetches": [
+        {
+          "file": "readme.md",
+          "format": "md",
+          "url": "https://unpkg.com/flatted@3.6.1/README.md"
+        },
+        {
+          "file": "index-d-ts.txt",
+          "format": "md",
+          "url": "https://unpkg.com/flatted@3.6.1/types/index.d.ts"
+        }
+      ],
+      "kind": "fetch_md",
+      "license": "ISC",
+      "name": "flatted documentation (README and types, npm)",
+      "note": "Pinned to the version in package.json; bump the URLs together with the dependency. README plus the public type definitions are the whole API surface for a library this size.",
+      "ref": null,
+      "repo": null,
+      "sha": null,
+      "slug": "flatted-docs",
+      "version": "flatted 3.6.1"
+    },
+    {
+      "fetches": [
+        {
+          "file": "readme.md",
+          "format": "md",
+          "url": "https://unpkg.com/fuse.js@7.5.0/README.md"
+        },
+        {
+          "file": "index-d-ts.txt",
+          "format": "md",
+          "url": "https://unpkg.com/fuse.js@7.5.0/dist/fuse.d.ts"
+        }
+      ],
+      "kind": "fetch_md",
+      "license": "Apache-2.0",
+      "name": "fuse.js documentation (README and types, npm)",
+      "note": "Pinned to the version in package.json; bump the URLs together with the dependency. README plus the public type definitions are the whole API surface for a library this size.",
+      "ref": null,
+      "repo": null,
+      "sha": null,
+      "slug": "fuse-docs",
+      "version": "fuse.js 7.5.0"
+    },
+    {
+      "fetches": [
+        {
+          "file": "readme.md",
+          "format": "md",
+          "url": "https://unpkg.com/immer@11.2.14/readme.md"
+        },
+        {
+          "file": "index-d-ts.txt",
+          "format": "md",
+          "url": "https://unpkg.com/immer@11.2.14/dist/immer.d.ts"
+        }
+      ],
+      "kind": "fetch_md",
+      "license": "MIT",
+      "name": "immer documentation (README and types, npm)",
+      "note": "Pinned to the version in package.json; bump the URLs together with the dependency. README plus the public type definitions are the whole API surface for a library this size.",
+      "ref": null,
+      "repo": null,
+      "sha": null,
+      "slug": "immer-docs",
+      "version": "immer 11.2.14"
+    },
+    {
+      "fetches": [
+        {
+          "file": "readme.md",
+          "format": "md",
+          "url": "https://unpkg.com/lru-cache@11.6.0/README.md"
+        },
+        {
+          "file": "index-d-ts.txt",
+          "format": "md",
+          "url": "https://unpkg.com/lru-cache@11.6.0/dist/commonjs/index.d.ts"
+        }
+      ],
+      "kind": "fetch_md",
+      "license": "BlueOak-1.0.0",
+      "name": "lru-cache documentation (README and types, npm)",
+      "note": "Pinned to the version in package.json; bump the URLs together with the dependency. README plus the public type definitions are the whole API surface for a library this size.",
+      "ref": null,
+      "repo": null,
+      "sha": null,
+      "slug": "lru-cache-docs",
+      "version": "lru-cache 11.6.0"
+    },
+    {
+      "fetches": [
+        {
+          "file": "readme.md",
+          "format": "md",
+          "url": "https://unpkg.com/memoize-one@7.0.0/README.md"
+        },
+        {
+          "file": "index-d-ts.txt",
+          "format": "md",
+          "url": "https://unpkg.com/memoize-one@7.0.0/dist/memoize-one.d.ts"
+        }
+      ],
+      "kind": "fetch_md",
+      "license": "MIT",
+      "name": "memoize-one documentation (README and types, npm)",
+      "note": "Pinned to the version in package.json; bump the URLs together with the dependency. README plus the public type definitions are the whole API surface for a library this size.",
+      "ref": null,
+      "repo": null,
+      "sha": null,
+      "slug": "memoize-one-docs",
+      "version": "memoize-one 7.0.0"
+    },
+    {
+      "fetches": [
+        {
+          "file": "readme.md",
+          "format": "md",
+          "url": "https://unpkg.com/mitt@3.0.1/README.md"
+        },
+        {
+          "file": "index-d-ts.txt",
+          "format": "md",
+          "url": "https://unpkg.com/mitt@3.0.1/index.d.ts"
+        }
+      ],
+      "kind": "fetch_md",
+      "license": "MIT",
+      "name": "mitt documentation (README and types, npm)",
+      "note": "Pinned to the version in package.json; bump the URLs together with the dependency. README plus the public type definitions are the whole API surface for a library this size.",
+      "ref": null,
+      "repo": null,
+      "sha": null,
+      "slug": "mitt-docs",
+      "version": "mitt 3.0.1"
+    },
+    {
+      "fetches": [
+        {
+          "file": "readme.md",
+          "format": "md",
+          "url": "https://unpkg.com/remeda@2.62.4/README.md"
+        },
+        {
+          "file": "index-d-ts.txt",
+          "format": "md",
+          "url": "https://unpkg.com/remeda@2.62.4/dist/index.d.ts"
+        }
+      ],
+      "kind": "fetch_md",
+      "license": "MIT",
+      "name": "remeda documentation (README and types, npm)",
+      "note": "Pinned to the version in package.json; bump the URLs together with the dependency. README plus the public type definitions are the whole API surface for a library this size.",
+      "ref": null,
+      "repo": null,
+      "sha": null,
+      "slug": "remeda-docs",
+      "version": "remeda 2.62.4"
+    },
+    {
+      "fetches": [
+        {
+          "file": "readme.md",
+          "format": "md",
+          "url": "https://unpkg.com/yaml@2.9.1/README.md"
+        },
+        {
+          "file": "index-d-ts.txt",
+          "format": "md",
+          "url": "https://unpkg.com/yaml@2.9.1/dist/index.d.ts"
+        }
+      ],
+      "kind": "fetch_md",
+      "license": "ISC",
+      "name": "yaml documentation (README and types, npm)",
+      "note": "Pinned to the version in package.json; bump the URLs together with the dependency. README plus the public type definitions are the whole API surface for a library this size.",
+      "ref": null,
+      "repo": null,
+      "sha": null,
+      "slug": "yaml-docs",
+      "version": "yaml 2.9.1"
     }
   ]
 }

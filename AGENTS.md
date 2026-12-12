@@ -152,21 +152,25 @@ Node APIs, no `Intl`, no host timers). Roles:
 
 ## Docs (RAG)
 
-- Answer Script API, manifest, custom-component, Molang and
-  official-sample questions from the docs RAG in Qdrant. Query it
-  first, before writing code with those APIs, and ground every answer
-  in the returned hits. See `.clinerules/rag.md`.
-- Web search comes second: for Bedrock API questions, check the RAG
-  first (`query_docs`, then `get_doc` with `offset` paging) — empty
-  RAG means web time. For questions outside the indexed docs, go
-  straight to the web.
+- Answer Script API, manifest, custom-component, Molang,
+  official-sample and runtime-library questions from the docs RAG in
+  Qdrant. Query it first, before writing code with those APIs, and
+  ground every answer in the returned hits. See `.clinerules/rag.md`.
+- Web search comes second: for Bedrock API and runtime-library
+  questions, check the RAG first (`query_docs`, then `get_doc` with
+  `offset` paging) — empty RAG means web time. For questions outside
+  the indexed docs, go straight to the web.
 - Scope boundary: the RAG holds official Bedrock documentation and
-  samples, and that alone (minecraft-creator docs, bedrock-samples
-  schemas, scripting-samples, minecraft-samples, and the
-  `@minecraft/server` + `server-ui` type definitions). The project's
-  own code, files and identifiers live outside the collection. Query
-  the RAG with API concepts only, using the API's own names. For the
-  project's own code, read the repo files directly (or grep the repo).
+  samples plus the documentation of every runtime library declared
+  in `package.json`, and that alone (minecraft-creator docs,
+  bedrock-samples schemas, scripting-samples, minecraft-samples, the
+  `@minecraft/server` + `server-ui` type definitions, full Effect /
+  XState / Zod / Eta docs, and README + types for the remaining
+  runtime libraries, pinned to the installed versions). The
+  project's own code, files and identifiers live outside the
+  collection. Query the RAG with API concepts only, using the API's
+  own names. For the project's own code, read the repo files
+  directly (or grep the repo).
 - A `query_docs` call with zero useful hits gets one reformulation,
   toward the API concept. After that, read the repo code.
 - Build it with the reproducible script: `bash .rag/build-rag.sh`
@@ -174,16 +178,17 @@ Node APIs, no `Intl`, no host timers). Roles:
   sequence after "Skills and MCP Servers: Install").
 - `query_docs` searches hybrid: dense vectors + BM25 on the `text`
   payload, fused with RRF — exact class/API names match. Measure it
-  with `python .rag/eval-rag-hybrid.py --mode both` (20 queries: 10
-  exact-name, 10 semantic; Recall@10/MRR dense vs hybrid).
+  with `python .rag/eval-rag-hybrid.py --mode both` (26 queries: 13
+  exact-name, 13 semantic, Bedrock + runtime libraries; Recall@10/MRR
+  dense vs hybrid).
 - Vectors are stored int8-quantized (Scalar, quantile 0.99,
   always_ram) with rescore in the query path (oversampling 2.0,
   hnsw_ef 128). Re-run the eval after enabling it on a live
   collection to confirm the recall holds.
 - The script downloads a pinned Qdrant 1.20.2 binary
   (sha256-verified), starts it as a warm server on
-  http://localhost:6333, downloads the five official sources at
-  pinned refs (see `.rag/docs/sources.json`), stages doc and code
+  http://localhost:6333, downloads the 19 sources at pinned refs
+  (see `.rag/docs/sources.json`), stages doc and code
   files (.md/.rst/.txt, plus .ts/.js/.json staged as .txt), chunks
   them, embeds them with Ollama (`nomic-embed-text`, 768-dim, GPU)
   and upserts them into the `functional-bedrock-docs` collection, one

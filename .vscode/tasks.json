@@ -13,7 +13,21 @@
         "bedrock-samples",
         "scripting-samples",
         "minecraft-samples",
-        "minecraft-server-types"
+        "minecraft-server-types",
+        "effect-docs",
+        "xstate-docs",
+        "zod-docs",
+        "eta-docs",
+        "colord-docs",
+        "croner-docs",
+        "flatted-docs",
+        "fuse-docs",
+        "immer-docs",
+        "lru-cache-docs",
+        "memoize-one-docs",
+        "mitt-docs",
+        "remeda-docs",
+        "yaml-docs"
       ],
       "type": "pickString"
     }

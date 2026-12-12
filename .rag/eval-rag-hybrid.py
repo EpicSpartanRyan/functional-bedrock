@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Measure Recall@10 and MRR of the docs RAG: dense-only vs hybrid BM25+RRF.
 
-20 queries: 10 exact-name (symbols/APIs — the ones dense search misses)
-and 10 semantic (concepts). Each query has an expected (source,
+26 queries: 13 exact-name (symbols/APIs — the ones dense search misses)
+and 13 semantic (concepts), covering Bedrock and the runtime libraries. Each query has an expected (source,
 file-substring): a hit counts when its source matches and the substring
 appears in its file path. Expectations are best-effort — edit QUERIES
 below if one is wrong; per-query results make a wrong expectation
@@ -57,6 +57,9 @@ QUERIES = [
     {"kind": "exact", "q": "custom command registration sample", "source": "scripting-samples", "file_contains": "custom-commands"},
     {"kind": "exact", "q": "aop_mobs biceson entity", "source": "minecraft-samples", "file_contains": "addon_starter"},
     {"kind": "exact", "q": "minecraft:entity component schema", "source": "bedrock-samples", "file_contains": "json_schemas"},
+    {"kind": "exact", "q": "Effect.catch error handling", "source": "effect-docs", "file_contains": "docs/v4"},
+    {"kind": "exact", "q": "createMachine createActor assign context", "source": "xstate-docs", "file_contains": "xstate-docs"},
+    {"kind": "exact", "q": "Cron nextRun pattern timezone", "source": "croner-docs", "file_contains": "readme"},
     # --- semantic (concepts; dense search should already do well) ---
     {"kind": "semantic", "q": "how to show a form to a player", "source": "minecraft-creator", "file_contains": "scripting"},
     {"kind": "semantic", "q": "how to register a custom block component", "source": "minecraft-creator", "file_contains": "scripting"},
@@ -68,6 +71,9 @@ QUERIES = [
     {"kind": "semantic", "q": "Molang query variable reference", "source": "minecraft-creator", "file_contains": "Reference"},
     {"kind": "semantic", "q": "server-ui modal form text field", "source": "minecraft-creator", "file_contains": "server-ui"},
     {"kind": "semantic", "q": "how to debug scripts with the Minecraft debugger", "source": "minecraft-creator", "file_contains": "scripting"},
+    {"kind": "semantic", "q": "how to define a schema and infer its TypeScript type", "source": "zod-docs", "file_contains": "zod-docs"},
+    {"kind": "semantic", "q": "fuzzy search tolerating typos in a list of items", "source": "fuse-docs", "file_contains": "readme"},
+    {"kind": "semantic", "q": "serialize an object graph with circular references to JSON", "source": "flatted-docs", "file_contains": "readme"},
 ]
 
 

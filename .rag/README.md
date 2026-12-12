@@ -1,11 +1,13 @@
 # Docs RAG — functional-bedrock
 
 Local retrieval over the official Minecraft Bedrock documentation and
-samples, so the agent answers Script API questions from the docs
-instead of from memory. Qdrant holds the vectors; Ollama embeds;
-search is hybrid (dense + BM25, RRF fusion) with int8 quantization.
+samples plus the documentation of every runtime library in
+`package.json`, so the agent answers Script API and library questions
+from the docs instead of from memory. Qdrant holds the vectors;
+Ollama embeds; search is hybrid (dense + BM25, RRF fusion) with int8
+quantization.
 
-## Sources (5, official only)
+## Sources (19: 5 Bedrock + 14 runtime libraries)
 
 | Slug | Source | What is staged |
 |---|---|---|
@@ -14,6 +16,16 @@ search is hybrid (dense + BM25, RRF fusion) with int8 quantization.
 | `scripting-samples` | microsoft/minecraft-scripting-samples (MIT) | `ts-starter`, `custom-components`, `custom-commands`, `ts-starter-complete-cotta` — code included |
 | `minecraft-samples` | microsoft/minecraft-samples (MIT) | `addon_starter` (start → complete tutorial) |
 | `minecraft-server-types` | @minecraft/server 2.12.0 + @minecraft/server-ui 2.4.0 (MIT, npm) | The exact `index.d.ts` signatures for the pinned module versions |
+| `effect-docs` | Effect-TS/website (local indexing only) | Full Effect v4 documentation (`apps/web/src/content/docs/v4`), matching effect 4.2.1 |
+| `xstate-docs` | stately.ai llms-full (MIT) | Full XState v5 documentation as one Markdown file |
+| `zod-docs` | zod.dev llms-full (MIT) | Full Zod 4 documentation as one Markdown file |
+| `eta-docs` | eta.js.org llms (MIT) | Full Eta documentation plus the pinned type definitions |
+| `colord-docs`, `croner-docs`, `flatted-docs`, `fuse-docs`, `immer-docs`, `lru-cache-docs`, `memoize-one-docs`, `mitt-docs`, `remeda-docs`, `yaml-docs` | npm, pinned to the `package.json` versions | README plus public type definitions — the whole API surface for libraries this size |
+
+Library sources are pinned to the versions in `package.json`; bump
+the registry URLs together with the dependency. The llms-full files
+(xstate, zod) are unpinned upstream — re-ingest those sources after
+bumping the library.
 
 The registry is `docs/sources.json` — pinned refs and SHAs, validated
 by `rag_sources.py check` on every build. Deliberate exclusions (with

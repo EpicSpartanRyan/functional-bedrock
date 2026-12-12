@@ -160,12 +160,16 @@ metadata is already enabled in `tsconfig.json`), `@minecraft/math` and
 ## Docs RAG
 
 `.rag/` builds a local Qdrant collection (`functional-bedrock-docs`)
-from five official sources only: the minecraft-creator documentation,
-bedrock-samples metadata schemas, microsoft's scripting-samples and
-minecraft-samples, and the `@minecraft/server` / `server-ui` type
-definitions. The agent queries it through the `docs-rag` MCP server
-(`query_docs` + `get_doc`) before writing Script API code. Details,
-rebuilds and the hybrid-search eval: [.rag/README.md](.rag/README.md).
+from 19 sources: five official Bedrock ones (the minecraft-creator
+documentation, bedrock-samples metadata schemas, microsoft's
+scripting-samples and minecraft-samples, and the `@minecraft/server`
+/ `server-ui` type definitions) plus the documentation of every
+runtime library in `package.json`, pinned to the installed versions
+— full docs for Effect, XState, Zod and Eta, README plus types for
+the rest. The agent queries it through the `docs-rag` MCP server
+(`query_docs` + `get_doc`) before writing Script API or library code.
+Details, rebuilds and the hybrid-search eval:
+[.rag/README.md](.rag/README.md).
 
 ## License
 
