@@ -70,9 +70,39 @@ the user did not ask for.
 - Atomicity lives in the shell: one dynamic-property write covers one
   versioned JSON document; multi-document changes need an explicit
   ordering or a single document.
-- Errors are values (`Result<T>`) across the core boundary — no hidden
+- Errors are values across the core boundary — `Result<T>` for small
+  seams, Effect pipelines where composition pays — no hidden
   exception paths from core to shell.
 - See the skill: `skills/functional-core-imperative-shell/SKILL.md`.
+
+## Runtime libraries
+
+All pure JavaScript, zero dependencies, sandbox-safe (no DOM, no
+Node APIs, no `Intl`, no host timers). Roles:
+
+- `effect` — errors as values and composed pipelines in the core.
+  Its sleep/schedule combinators assume host timers: adapt them to
+  `system.runTimeout`/`runInterval` in the shell.
+- `remeda` — typed data pipelines (`pipe`, `map`, `filter`, …).
+- `xstate` — explicit state machines for quests, combat phases and
+  similar transition-heavy logic; drive delayed transitions from
+  ticks, not from its default clock.
+- `flatted` — JSON with circular references; use it when a stored
+  document is an object graph rather than a tree.
+- `memoize-one` — last-call memoization for per-tick repeats;
+  `lru-cache` remains the bounded TTL cache.
+- `fuse.js` — typo-tolerant search over items, quests, players.
+  Building an index costs; build once, reuse.
+- `eta` — generated text with loops and conditionals (loot tables,
+  reports). Player-facing strings still go through the typed i18n
+  dictionaries in `src/core/i18n.ts`.
+- `colord` — color math for tints, particles and §-code gradients.
+  Extra features (mix, names, a11y) are plugins: import and
+  `extend()` them explicitly.
+- `croner` — cron next-run computation for real-world schedules
+  (daily rewards, timed events). Computation only: its scheduler
+  assumes `setTimeout`, so the shell arms `system.runTimeout` for
+  the computed delay.
 
 ## Bedrock rules of the road
 

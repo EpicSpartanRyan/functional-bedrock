@@ -97,8 +97,9 @@ resource_packs/functional-bedrock/manifest.json
   port: one versioned JSON document per key, one atomic write per
   save, migrations on load, defaults on corruption. Scripts have no
   network or filesystem access, so there is no database to run.
-- Errors are values (`Result<T>`) across the core boundary; the shell
-  decides what the player sees.
+- Errors are values across the core boundary (`Result<T>` for small
+  seams, Effect for composed pipelines); the shell decides what the
+  player sees.
 
 ## Stack
 
@@ -108,11 +109,23 @@ resource_packs/functional-bedrock/manifest.json
 | Game API | `@minecraft/server` 2.12.0, `@minecraft/server-ui` 2.4.0 (exact pins, mirrored in the manifest) |
 | Tests | vitest 5 (pure core, Node environment) |
 | Validation | zod 4 at every boundary |
-| State | immer 11 (immutable core transitions) |
-| Cache / events / config / i18n | lru-cache 11, mitt 3, yaml 2, hand-rolled typed dictionaries (the script engine has no `Intl`) |
+| State | immer 11 (immutable core transitions), xstate 5 (explicit state machines: quests, combat phases) |
+| Functional core | effect 4 (errors as values, composed pipelines), remeda 2 (typed data pipelines) |
+| Serialization | flatted 3 (JSON with circular references, for object graphs in dynamic properties) |
+| Cache / events / config / i18n | lru-cache 11, memoize-one 7 (last-call memoization for per-tick repeats), mitt 3, yaml 2, hand-rolled typed dictionaries (the script engine has no `Intl`) |
+| Search / templates / color / schedule | fuse.js 7 (typo-tolerant search), eta 4 (generated text with loops and conditionals), colord 2 (tint and particle color math), croner 11 (cron next-run computation) |
 | Lint / format | eslint 9 + eslint-plugin-minecraft-linting, prettier 3 |
 | Docs RAG | Qdrant 1.20.2 (int8 + BM25 hybrid), Ollama `nomic-embed-text` |
 | CI | GitHub Actions: typecheck + test + lint + build on PR and push to main |
+
+Every runtime library here is pure JavaScript with zero dependencies,
+chosen to survive the script sandbox: no DOM, no Node APIs, no
+`Intl`, no host timers. Two consequences worth knowing: croner is
+used for next-run computation only (its scheduler assumes
+`setTimeout`; the shell arms `system.runTimeout` instead), and
+Effect's sleep/schedule combinators need the same tick adapter in
+the shell. Eta generates complex text (loot tables, reports);
+player-facing strings still go through the typed i18n dictionaries.
 
 Optional, documented but not installed: `tsyringe` for dependency
 injection if the composition root outgrows manual wiring (decorator
