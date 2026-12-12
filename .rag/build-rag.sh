@@ -3,15 +3,16 @@
 #
 # Downloads a pinned Qdrant 1.20.2 binary (sha256-verified), starts it
 # as a warm server on http://localhost:6333, then for each source in
-# .rag/docs/sources.json (5 official Bedrock sources: minecraft-creator
-# docs, bedrock-samples metadata schemas, minecraft-scripting-samples,
-# minecraft-samples, and the @minecraft/server + server-ui type
-# definitions):
+# .rag/docs/sources.json (19 sources: 5 official Bedrock — minecraft-
+# creator docs, bedrock-samples metadata schemas, minecraft-scripting-
+# samples, minecraft-samples, and the @minecraft/server + server-ui
+# type definitions — plus the documentation of every runtime library
+# in package.json):
 #
 #   clone sources at their pinned ref (sparse checkout limited to the
 #   staged paths, so even the minecraft-creator monorepo stays small),
 #   fetch sources from their URLs (raw text), stage doc and code files
-#   (.md/.rst/.txt, plus .ts/.js/.json staged as .txt so samples and
+#   (.md/.mdx/.rst/.txt, plus .ts/.js/.json staged as .txt so samples and
 #   schemas are searchable) into .rag/docs/sources/<slug>/, chunk them
 #   (ATX-header sections, max 2000 chars), embed them with Ollama
 #   (nomic-embed-text, 768-dim, GPU) and upsert them into the
@@ -98,7 +99,9 @@ PY="python3"
 
 # Sources come from the registry, not from this script:
 # .rag/docs/sources.json (read via .rag/rag_sources.py).
-SOURCES_LIST="$(python3 "$SCRIPT_DIR/rag_sources.py" "$SOURCES_JSON" list 2>/dev/null || true)"
+# Space-joined on one line: the --only validation below matches
+# " <slug> " against it, which newline-separated slugs never satisfy.
+SOURCES_LIST="$(python3 "$SCRIPT_DIR/rag_sources.py" "$SOURCES_JSON" list 2>/dev/null | tr '\n' ' ' || true)"
 if [ -z "$SOURCES_LIST" ]; then
   echo "ERROR: could not read sources from $SOURCES_JSON (see .rag/rag_sources.py)" >&2
   exit 1
@@ -582,7 +585,7 @@ Builds the functional-bedrock documentation RAG in Qdrant at
 binary/venv/state/logs only — the collection data always lives in
 the repo), collection \`functional-bedrock-docs\`, server on
 http://localhost:6333. Sources come from .rag/docs/sources.json
-(5 official Bedrock sources).
+(19 sources: 5 official Bedrock + 14 runtime libraries).
 
   --resume      Keep the existing collection and skip sources already
                 done (default is a fresh build: recreate the collection
