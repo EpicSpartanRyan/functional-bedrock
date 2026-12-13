@@ -27,7 +27,7 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - name: ub gates (CRAP + duplication)
-        run: sh scripts/ub-tools.sh gates
+        run: sh tools/ub-tools.sh gates
 
   mutator:
     runs-on: ubuntu-latest
@@ -43,4 +43,4 @@ jobs:
           python-version: "3.12"
       - run: npm ci
       - name: Mutation testing (core + services)
-        run: sh scripts/ub-tools.sh mutator
+        run: sh tools/ub-tools.sh mutator
