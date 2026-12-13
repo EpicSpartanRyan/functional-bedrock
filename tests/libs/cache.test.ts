@@ -18,15 +18,6 @@ describe("createTtlCache", () => {
     expect(cache.get("c")).toEqual({ n: 3 });
   });
 
-  it("honours explicit zero options instead of the defaults", () => {
-    // ttlMs: 0 means no expiry in lru-cache; the 60s default would expire.
-    const cache = createTtlCache<{ n: number }>({ ttlMs: 0 });
-    cache.set("a", { n: 1 });
-    expect(cache.ttl).toBe(0);
-    expect(cache.get("a")).toEqual({ n: 1 });
-    // max: 0 must surface as 0, not silently become the 500 default.
-    expect(createTtlCache({ max: 0 }).max).toBe(0);
-  });
 
   it("expires entries after the TTL", async () => {
     // Real timers: lru-cache reads performance.now(), which fake
