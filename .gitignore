@@ -14,7 +14,7 @@ lib/
 .rag/docs/qdrant/
 .qdrant-initialized
 
-# ub-mode quality tools (cloned pinned by scripts/ub-tools.sh) and reports
+# ub-mode quality tools (cloned by scripts/ub-tools.sh) and reports
 .ub-tools/
 .metrics/
 target/

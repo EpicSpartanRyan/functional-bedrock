@@ -1,8 +1,9 @@
 #!/bin/sh
 # ub-mode quality gates (unclebob): crapper (CRAP), dryer (duplication),
-# mutator (mutation testing). Tools are cloned at pinned commits into
-# .ub-tools/ (gitignored) on first use; mutator expects crapper as a
-# sibling directory, which this layout provides.
+# mutator (mutation testing). Tools are cloned into .ub-tools/
+# (gitignored) on first use and fast-forwarded on install; upstream has
+# no releases, so the tools track their default branch. Mutator expects
+# crapper as a sibling directory, which this layout provides.
 #
 # Usage: scripts/ub-tools.sh install | gates | mutator [paths...]
 set -eu
@@ -10,17 +11,13 @@ set -eu
 ROOT=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
 TOOLS="$ROOT/.ub-tools"
 
-CRAPPER_SHA=fdd0c01387e4211c74b23c2cdd11c06d90883838
-DRYER_SHA=ad371d460854b937039410d2c3889a4da94a753a
-MUTATOR_SHA=264dc965fa79b60942018143e7e323b517635a69
-
-clone_pinned() {
+clone_or_update() {
   name=$1
-  sha=$2
   if [ ! -d "$TOOLS/$name/.git" ]; then
     git clone --quiet "https://github.com/unclebob/$name" "$TOOLS/$name"
+  else
+    git -C "$TOOLS/$name" pull --quiet --ff-only
   fi
-  git -C "$TOOLS/$name" checkout --quiet "$sha"
   # First run creates the tool's .venv and installs it editable.
   "$TOOLS/$name/$name" --help >/dev/null 2>&1 || true
   # tree-sitter-language-pack 2.x removed the `download` API these tools
@@ -30,9 +27,9 @@ clone_pinned() {
 
 install_tools() {
   mkdir -p "$TOOLS"
-  clone_pinned crapper "$CRAPPER_SHA"
-  clone_pinned dryer "$DRYER_SHA"
-  clone_pinned mutator "$MUTATOR_SHA"
+  clone_or_update crapper
+  clone_or_update dryer
+  clone_or_update mutator
   echo "ub tools installed in .ub-tools/ (crapper, dryer, mutator)."
 }
 
