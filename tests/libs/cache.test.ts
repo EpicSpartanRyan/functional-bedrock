@@ -18,7 +18,6 @@ describe("createTtlCache", () => {
     expect(cache.get("c")).toEqual({ n: 3 });
   });
 
-
   it("expires entries after the TTL", async () => {
     // Real timers: lru-cache reads performance.now(), which fake
     // timers do not reliably advance.
