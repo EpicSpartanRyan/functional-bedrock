@@ -1,4 +1,7 @@
 # Dependencies and build output
+__pycache__/
+**/__pycache__/
+*.py[cod]
 node_modules/
 dist/
 lib/
