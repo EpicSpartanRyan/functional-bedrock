@@ -150,10 +150,16 @@ metadata is already enabled in `tsconfig.json`), `@minecraft/math` and
 
 ## Making it yours
 
-1. Rename the project: `PROJECT_NAME` in `.env`, the folders under
-   `behavior_packs/` and `resource_packs/`, and the manifest names.
-2. Regenerate the four manifest UUIDs (header + module UUIDs in both
-   packs; the resource pack depends on the behavior pack header UUID).
+1. Run the **Template: Rename project** task and give it the new name
+   (e.g. `ChroniclesRPG`). It renames the project everywhere — slug in
+   `.env`, pack folders, manifest names, devcontainer volumes, RAG
+   collection — and regenerates all five manifest UUIDs (header +
+   module UUIDs in both packs; the resource pack dependency is
+   repointed at the new behavior pack header UUID), so the renamed
+   addon never collides with the template in the same world.
+2. Rebuild the devcontainer so the renamed named volumes take effect,
+   re-enter the Cline settings once (the volumes start empty), and
+   run **RAG: Build** for the renamed collection.
 3. Replace the example core/shell with your addon logic, keeping the
    boundary: decisions in `src/core/`, effects in the shell.
 4. `.env` holds project configuration only (name, product, deployment

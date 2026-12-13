@@ -30,6 +30,11 @@
         "yaml-docs"
       ],
       "type": "pickString"
+    },
+    {
+      "description": "New project name, e.g. ChroniclesRPG",
+      "id": "projectName",
+      "type": "promptString"
     }
   ],
   "tasks": [
@@ -322,6 +327,20 @@
       "dependsOrder": "sequence",
       "detail": "First-time setup: dependencies, skills + MCP servers, RAG build, verification bar",
       "label": "Environment: Run all first time recommended tasks",
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "python3 ${workspaceFolder}/.vscode/rename-project.py \"${input:projectName}\"",
+      "detail": "Rename the template project everywhere and regenerate the pack UUIDs; run once in a fresh copy, then rebuild the container",
+      "label": "Template: Rename project",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
       "presentation": {
         "panel": "shared",
         "reveal": "always"
