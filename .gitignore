@@ -13,4 +13,8 @@ lib/
 .rag/docs/sources/
 .rag/docs/qdrant/
 .qdrant-initialized
-__pycache__/
+
+# ub-mode quality tools (cloned pinned by scripts/ub-tools.sh) and reports
+.ub-tools/
+.metrics/
+target/

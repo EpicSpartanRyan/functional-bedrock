@@ -63,25 +63,18 @@
       "source": "qdrant/skills",
       "sourceType": "github"
     },
-    "safe-refactor": {
-      "commit": "41d4d9afb04a62a4ced3285326998b44895493b1",
-      "computedHash": "709db1dfde3fe3baa362ecdb3f1f3c0be27587358242737dfa4ca82a23744269",
-      "skillPath": "skills/safe-refactor/SKILL.md",
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github"
-    },
-    "surgical-patch": {
-      "commit": "41d4d9afb04a62a4ced3285326998b44895493b1",
-      "computedHash": "5fa48d8d44e476bd633b0dc856b8342a715b5d5416b01778df5d6245b360c9df",
-      "skillPath": "skills/surgical-patch/SKILL.md",
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github"
-    },
     "tdd": {
       "commit": "255351f0a1d3a3a1b6fcf87200c1110f5e8c5777",
       "computedHash": "e3e0f78ff1c2d52ffefa0378baa1e80e129d359288cf9a56f4e59afcd2aac86c",
       "skillPath": "skills/engineering/tdd/SKILL.md",
       "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
+    "ub-mode": {
+      "commit": "3da62bf3fcfd2034de41f30d920d2739e566171f",
+      "computedHash": "e0ab965e4367a86ece58520732a16d1a9bd4d5dcca3f49aabd440c7a01d300f0",
+      "skillPath": "SKILL.md",
+      "source": "unclebob/ub-mode",
       "sourceType": "github"
     },
     "verification-before-completion": {

@@ -186,15 +186,16 @@
       "type": "shell"
     },
     {
-      "command": "echo 'Verification bar passed: typecheck + test + lint + build.'",
+      "command": "echo 'Verification bar passed: typecheck + test + lint + build + ub gates.'",
       "dependsOn": [
         "Bedrock: Typecheck",
         "Bedrock: Test",
         "Bedrock: Lint",
-        "Bedrock: Build"
+        "Bedrock: Build",
+        "Quality: Gates (CRAP + duplication)"
       ],
       "dependsOrder": "sequence",
-      "detail": "The verification bar: typecheck + test + lint + build, in sequence",
+      "detail": "The verification bar: typecheck + test + lint + build + ub gates, in sequence",
       "label": "Bedrock: Verify",
       "presentation": {
         "panel": "shared",
@@ -338,6 +339,48 @@
       "command": "python3 ${workspaceFolder}/.vscode/rename-project.py \"${input:projectName}\"",
       "detail": "Rename the template project everywhere and regenerate the pack UUIDs; run once in a fresh copy, then rebuild the container",
       "label": "Template: Rename project",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "sh scripts/ub-tools.sh install",
+      "detail": "Clone pinned unclebob crapper/dryer/mutator into .ub-tools/ and create their venvs",
+      "label": "Quality: Install ub tools",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "sh scripts/ub-tools.sh gates",
+      "detail": "ub-mode gates: CRAP < 10 over src/core+src/services, no duplication >= 0.8 in src",
+      "label": "Quality: Gates (CRAP + duplication)",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "shared",
+        "reveal": "always"
+      },
+      "problemMatcher": [],
+      "type": "shell"
+    },
+    {
+      "command": "sh scripts/ub-tools.sh mutator",
+      "detail": "Mutation testing over src/core+src/services; manual, slow — not part of Verify",
+      "label": "Quality: Mutator",
       "options": {
         "cwd": "${workspaceFolder}"
       },

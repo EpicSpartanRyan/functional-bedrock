@@ -42,15 +42,40 @@ the user did not ask for.
 ## Agent skills
 
 - Skills live in `./.agents/skills/`, installed from the committed
-  `skills-lock.json` (14 skills). `.agents/` is gitignored. Restore
+  `skills-lock.json` (13 skills). `.agents/` is gitignored. Restore
   with `npx skills install`, or the "Skills and MCP Servers: Install"
   task.
-- The 14 skills: `functional-core-imperative-shell` (the architecture
-  skill, see below); `tdd`, `diagnosing-bugs`, `code-review`,
-  `implement`; `verification-before-completion`, `writing-plans`;
-  `investigate-first`, `safe-refactor`, `surgical-patch`,
-  `caveman-commit`, `caveman-review`; `qdrant-clients-sdk`,
-  `qdrant-deployment-options`.
+- The 13 skills: `functional-core-imperative-shell` (the architecture
+  skill, see below); `ub-mode` (the working discipline, see below);
+  `tdd`, `diagnosing-bugs`, `code-review`, `implement`;
+  `verification-before-completion`, `writing-plans`;
+  `investigate-first`, `caveman-commit`, `caveman-review`;
+  `qdrant-clients-sdk`, `qdrant-deployment-options`.
+
+## Working discipline: ub-mode
+
+- `ub-mode` (unclebob) is the umbrella discipline for writing or
+  changing code: First Make it Work, Then Make it Right, Practice.
+  It absorbed `safe-refactor` and `surgical-patch`, which were
+  removed; `tdd`, `diagnosing-bugs` and `code-review` stay for the
+  depth ub-mode only states briefly.
+- Two local overrides win over ub-mode's Practice section: commits
+  follow this repo's flow (the user decides when work is committed
+  and pushed; small ordered commits still apply), and the action log
+  is reported once, at the end of the task.
+- Deterministic gates, via the "Quality: Gates (CRAP + duplication)"
+  task (part of "Bedrock: Verify"): crapper keeps every function in
+  `src/core` and `src/services` under CRAP 10; dryer keeps `src`
+  free of duplication at 0.8 similarity or above. `src/shell` is
+  outside the CRAP gate because it runs only inside the Minecraft
+  runtime and has no Node coverage by design; verify it in game.
+- Mutation testing is the manual "Quality: Mutator" task over
+  `src/core` and `src/services`: cover the uncovered, kill the
+  survivors, delete dead code. It stays out of Verify because it is
+  slow; run it when a core change lands.
+- The tools live in `.ub-tools/` (gitignored), cloned at pinned
+  commits by `scripts/ub-tools.sh`; the "Quality: Install ub tools"
+  task sets them up, and the gates task installs them on first use.
 - Read a skill's `SKILL.md` before using it. The skill file is the
   instruction.
 
@@ -258,7 +283,8 @@ Node APIs, no `Intl`, no host timers). Roles:
 ## Verification
 
 - Before finishing work: the "Bedrock: Verify" task (typecheck +
-  test + lint + build) and a `semgrep_scan` of the changed files.
+  test + lint + build + ub gates) and a `semgrep_scan` of the
+  changed files.
   Fix what they report; hand over work with no known errors.
 - Measure before claiming: run the command and quote its output;
   label unmeasured numbers as estimates and say how to measure them.
