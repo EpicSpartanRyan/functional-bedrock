@@ -74,7 +74,7 @@ the user did not ask for.
   survivors, delete dead code. It stays out of Verify because it is
   slow; run it when a core change lands.
 - The tools live in `.ub-tools/` (gitignored), cloned and updated by
-  `scripts/ub-tools.sh`; the "Quality: Install ub tools"
+  `tools/ub-tools.sh`; the "Quality: Install ub tools"
   task sets them up, and the gates task installs them on first use.
 - Read a skill's `SKILL.md` before using it. The skill file is the
   instruction.

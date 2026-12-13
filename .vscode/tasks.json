@@ -350,7 +350,7 @@
       "type": "shell"
     },
     {
-      "command": "sh scripts/ub-tools.sh install",
+      "command": "sh tools/ub-tools.sh install",
       "detail": "Clone or update unclebob crapper/dryer/mutator into .ub-tools/ and create their venvs",
       "label": "Quality: Install ub tools",
       "options": {
@@ -364,7 +364,7 @@
       "type": "shell"
     },
     {
-      "command": "sh scripts/ub-tools.sh gates",
+      "command": "sh tools/ub-tools.sh gates",
       "detail": "ub-mode gates: CRAP < 10 over src/core+src/services, no duplication >= 0.8 in src",
       "label": "Quality: Gates (CRAP + duplication)",
       "options": {
@@ -378,7 +378,7 @@
       "type": "shell"
     },
     {
-      "command": "sh scripts/ub-tools.sh mutator",
+      "command": "sh tools/ub-tools.sh mutator",
       "detail": "Mutation testing over src/core+src/services; manual, slow — not part of Verify",
       "label": "Quality: Mutator",
       "options": {
