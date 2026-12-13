@@ -7,6 +7,10 @@ describe("translator", () => {
     expect(translator("es").welcomeBody({ player: "Alex", count: 7 })).toContain("Bienvenido");
   });
 
+  it("renders falsy parameter values instead of the placeholder", () => {
+    expect(translator("en").welcomeBody({ player: "Alex", count: 0 })).toContain("ticked 0 times");
+  });
+
   it("every locale provides every key", () => {
     const referenceKeys = Object.keys(translations.en).sort();
     for (const locale of supportedLocales) {
