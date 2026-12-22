@@ -9,7 +9,7 @@
     "flatted": "^3.6.1",
     "fuse.js": "^7.5.0",
     "immer": "^11.2.14",
-    "lru-cache": "^11.6.0",
+    "lru-cache": "^11.6.3",
     "memoize-one": "^7.0.0",
     "mitt": "^3.0.1",
     "remeda": "^2.62.4",
