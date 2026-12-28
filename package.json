@@ -4,7 +4,7 @@
     "@minecraft/server-ui": "2.4.0",
     "colord": "^2.14.1",
     "croner": "^11.1.0",
-    "effect": "^4.2.1",
+    "effect": "^4.2.2",
     "eta": "^4.6.1",
     "flatted": "^3.6.1",
     "fuse.js": "^7.5.0",
